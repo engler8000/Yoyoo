@@ -111,7 +111,7 @@ main > section { padding-block: 3rem 6rem; }
               linear-gradient(0deg,#030504 0%,transparent 23%);
 }
 .underlay { height: min(70vw,690px); z-index: -1; opacity: .28; mask-image: linear-gradient(black,transparent); }
-.underlay .flow { left: 18%; }
+.underlay .flow { left: 18%; mask-image: linear-gradient(90deg, transparent, black 45%); }
 .hero > .wrap, .feature-head > .wrap { position: relative; display: flex; align-items: center; }
 .hero > .wrap { min-height: clamp(590px, 47vw, 695px); padding-block: 4rem 7rem; }
 .stage {
@@ -163,18 +163,8 @@ main > section { padding-block: 3rem 6rem; }
 .socials { gap: .55rem; margin-left: -.6rem; }
 .socials a { width: 40px; height: 42px; justify-content: center; color: #e0e5e2; }
 .socials svg { width: 21px; height: 21px; }
-.motion {
-  display: grid; place-items: center; border: 1px solid #ffffff59;
-  color: var(--text); border-radius: 50%; width: 40px; height: 40px;
-  background: #080a0980;
-}
-.motion:hover { border-color: var(--accent); color: var(--accent); }
-.motion svg { width: 17px; }
-.motion .play, .still .motion .pause { display: none; }
-.still .motion .play { display: block; }
-
 /* Drei direkte Wege vom Titel zu den Community-Seiten */
-.routes { background-color: #05271b; border-block: 1px solid var(--line); }
+.routes { background: linear-gradient(var(--panel) 30%, var(--ink)); }
 .routes .wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: 2.3rem; }
 .routes a {
   display: flex; align-items: center; gap: 1.35rem;
@@ -231,10 +221,9 @@ main > section { padding-block: 3rem 6rem; }
 .formats li { border-top: 1px solid var(--line); padding-block: .8rem; }
 .fineprint { margin-top: .6rem; font-size: .96rem; color: var(--muted); }
 
-/* Seitenende und Auswahl der Sitzungsdauer */
-footer { border-top: 1px solid var(--line); background: #031b13; padding-block: 2rem; }
+/* Seitenende */
+footer { background: linear-gradient(var(--ink), var(--panel) 78%); padding-block: 2rem; }
 .end-nav { display: flex; flex-wrap: wrap; gap: .85rem 1.8rem; align-items: center; }
-.end-nav .motion { margin-left: auto; }
 .end-nav a { color: #ccd3ce; font-size: .96rem; text-decoration: none; }
 .end-nav a:hover { color: var(--accent); }
 footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
@@ -367,6 +356,12 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   to { clip-path: inset(-8% -2% -12% 0); }
 }
 @keyframes draw-line { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes trace-icon { from { stroke-dashoffset: 95; } to { stroke-dashoffset: 0; } }
+@keyframes trace-border {
+  0% { scale: 0 1; opacity: .8; }
+  70% { scale: 1 1; opacity: .35; }
+  100% { scale: 1 1; opacity: 0; }
+}
 @keyframes step-in { from { opacity: .35; translate: -10px 0; } }
 @keyframes ring-turn {
   from { transform: translate(-50%,-50%) rotate(0); }
@@ -394,22 +389,31 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
 }
 .tap-sparks i:nth-child(3n) { height: 4px; background: var(--text); }
 :root { --scene-state: running; --land: cubic-bezier(.16,.76,.25,1); }
-:root:is(.still,.scene-rest) { --scene-state: paused; }
+:root.scene-rest { --scene-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
-  html:not(.still) { scroll-behavior: smooth; }
-  html:not(.still) .arrive { animation: arrive .49s var(--land) var(--delay,0ms) backwards; }
-  html:not(.still) .stage.arrive { animation-duration: .76s; }
-  html:not(.still) .headline.arrive { animation-duration: .85s; }
-  html:not(.still) .headline.arrive h1 { animation: arrive .54s var(--land) .04s backwards; }
-  html:not(.still) .headline.arrive h1 span { animation: unroll .56s var(--land) .09s backwards; }
-  html:not(.still) .headline.arrive .lead { animation: arrive .5s var(--land) .14s backwards; }
-  html:not(.still) .headline.arrive > :is(.hero-actions, .btn) {
+  html { scroll-behavior: smooth; }
+  html .arrive { animation: arrive .49s var(--land) var(--delay,0ms) backwards; }
+  html .stage.arrive { animation-duration: .76s; }
+  html .headline.arrive { animation-duration: .85s; }
+  html .headline.arrive h1 { animation: arrive .54s var(--land) .04s backwards; }
+  html .headline.arrive h1 span { animation: unroll .56s var(--land) .09s backwards; }
+  html .headline.arrive .lead { animation: arrive .5s var(--land) .14s backwards; }
+  html .headline.arrive > :is(.hero-actions, .btn) {
     animation: arrive .5s var(--land) .23s backwards;
   }
-  html:not(.still) .arrive .eyebrow::before {
-    transform-origin: left; animation: draw-line .44s var(--land) backwards;
+  html .arrive .eyebrow::before, html .eyebrow.arrive::before {
+    transform-origin: left; animation: draw-line .44s var(--land) var(--delay,0ms) backwards;
   }
-  html:not(.still) .arrive:focus-within { animation-duration: 1ms; animation-delay: 0s; }
+  .routes .arrive > svg:first-child path, .directory .arrive .go path {
+    stroke-dasharray: 95; animation: trace-icon .44s ease-out var(--delay,0ms) backwards;
+  }
+  :is(.formats li, .rule, .imp-card, .partner, .tier).arrive { position: relative; }
+  :is(.formats li, .rule, .imp-card, .partner, .tier).arrive::before {
+    content: ""; pointer-events: none; position: absolute; inset: -1px 0 auto; height: 1px;
+    background: var(--accent); transform-origin: left;
+    animation: trace-border .46s ease-out var(--delay,0ms) both;
+  }
+  html .arrive:focus-within { animation-duration: 1ms; animation-delay: 0s; }
 
   /* Die Ringe laufen in Gegenrichtung. Ihre Mitte bewegt sich mit dem Zeiger. */
   .motion-ready .orbit {
@@ -429,7 +433,7 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   }
   .motion-ready .more svg { animation: point-down 3.2s ease-in-out infinite var(--scene-state); }
   @supports (animation-timeline: scroll()) {
-    html.motion-ready:not(.still) body::after {
+    html.motion-ready body::after {
       content: ""; height: 2px; position: fixed; inset: 0 0 auto; z-index: 90; pointer-events: none;
       background: var(--accent); transform-origin: left;
       animation: draw-line linear both; animation-timeline: scroll(root block);
@@ -439,14 +443,14 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   .directory a, .socials a, .routes strong, .routes .go {
     transition: color .16s ease, transform .18s ease, background-color .18s ease;
   }
-  .btn, .header-invite, .motion {
+  .btn, .header-invite {
     transition: translate .18s ease, scale .14s ease, color .16s, background-color .16s, border-color .16s;
   }
   .mobile-menu-arrow, .site-header .community-icon, .routes a > svg:first-child,
   .more svg, .subpage-intro svg, .socials svg, .text-links .out, .btn svg {
     transition: translate .18s ease, transform .2s ease, background-color .18s ease;
   }
-  html:not(.still) :is(.btn,.header-invite,.motion):active { scale: .975; }
+  html :is(.btn,.header-invite):active { scale: .975; }
 }
 @media (max-width: 1000px) and (prefers-reduced-motion: no-preference) {
   .mobile-menu-ready .mobile-menu-panel {
@@ -454,7 +458,7 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
     transition: opacity .16s ease, translate .18s ease, visibility 0s linear .18s;
   }
   .mobile-menu-expanded .mobile-menu-panel { translate: 0 0; transition-delay: 0s; }
-  html:not(.still) .mobile-menu-expanded li { animation: step-in .23s var(--land) var(--step,0ms) backwards; }
+  html .mobile-menu-expanded li { animation: step-in .23s var(--land) var(--step,0ms) backwards; }
   .mobile-menu-expanded li:nth-child(2) { --step: 28ms; }
   .mobile-menu-expanded li:nth-child(3) { --step: 56ms; }
   .mobile-menu-expanded li:nth-child(4) { --step: 84ms; }
@@ -462,32 +466,30 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   .mobile-menu-expanded li:nth-child(6) { --step: 140ms; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  html:not(.still) :is(.btn,.header-invite):hover { translate: 0 -2px; }
-  html:not(.still) :is(.site-header nav a,.socials a):hover svg { translate: 0 -2px; }
-  html:not(.still) .routes a:hover > svg:first-child {
+  html :is(.btn,.header-invite):hover { translate: 0 -2px; }
+  html :is(.site-header nav a,.socials a):hover svg { translate: 0 -2px; }
+  html .routes a:hover > svg:first-child {
     translate: 0 -2px; background-color: color-mix(in srgb,var(--accent) 18%,transparent);
   }
-  html:not(.still) .text-links a:hover .out { translate: 2px -2px; }
-  html:not(.still) .more:hover svg { translate: 0 3px; }
-  html:not(.still) .subpage-intro a:hover svg { translate: -3px 0; }
-  html:not(.still) :is(.routes a,.btn,.header-invite,.socials a):hover > svg:first-child {
+  html .text-links a:hover .out { translate: 2px -2px; }
+  html .more:hover svg { translate: 0 3px; }
+  html .subpage-intro a:hover svg { translate: -3px 0; }
+  html :is(.routes a,.btn,.header-invite,.socials a):hover > svg:first-child {
     animation: icon-turn .45s ease-out;
   }
-  html:not(.still) .community figure { overflow: hidden; }
-  html:not(.still) .community figure img { transition: scale .62s var(--land); }
-  html:not(.still) .community figure:hover img { scale: 1.045; }
-  html:not(.still) :is(.directory a,.text-links a,.end-nav a) { position: relative; }
-  html:not(.still) :is(.directory a,.text-links a,.end-nav a)::after {
+  html .community figure { overflow: hidden; }
+  html .community figure img { transition: scale .62s var(--land); }
+  html .community figure:hover img { scale: 1.045; }
+  html :is(.directory a,.text-links a,.end-nav a) { position: relative; }
+  html :is(.directory a,.text-links a,.end-nav a)::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
     background: var(--accent); scale: 0 1; transform-origin: left; transition: scale .33s var(--land);
   }
-  html:not(.still) :is(.directory a,.text-links a,.end-nav a):hover::after { scale: 1; }
-  html:not(.still) .text-links a:hover { text-decoration: none; }
+  html :is(.directory a,.text-links a,.end-nav a):hover::after { scale: 1; }
+  html .text-links a:hover { text-decoration: none; }
 }
-html.still *, html.still *::before, html.still *::after { transition: none !important; }
-html.still :is(.routes,.directory) a:hover .go { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition: none !important; }
-  .motion, .flow canvas { display: none; }
+  .flow canvas { display: none; }
   :is(.routes,.directory) a:hover .go { transform: none; }
 }

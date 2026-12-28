@@ -11,11 +11,11 @@
 <meta name="theme-color" content="#031c13">
 <link rel="preload" href="nunito.woff2" as="font" type="font/woff2" crossorigin>
 <script src="calendar.js"></script>
-<link rel="stylesheet" href="yoyoo.css?v=jahr-3">
-<link rel="stylesheet" href="reading.css?v=wald-3">
-<link rel="stylesheet" href="seasons.css?v=jahr-3">
+<link rel="stylesheet" href="yoyoo.css?v=jahr-4">
+<link rel="stylesheet" href="reading.css?v=jahr-4">
+<link rel="stylesheet" href="seasons.css?v=jahr-4">
 <script src="seasons.js" defer></script>
-<script src="flow.js?v=jahr-3" defer></script>
+<script src="flow.js?v=jahr-4" defer></script>
 </head>
 <body class="page-bewerbung">
 
@@ -29,25 +29,43 @@
 <div class="underlay"><div class="flow" aria-hidden="true"><canvas width="820" height="440" hidden></canvas></div></div>
 <main id="top"><div class="subpage-intro wrap"><a href="index.html"><svg class="icon go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg> Startseite</a></div><section id="bewerbung"><div class="wrap"><div class="how-head">
         <h1>Als Partner bewerben</h1>
-        <p>In drei Schritten zur Partnerschaft.</p>
-      </div>
-      <div class="partner-steps" id="steps">
-        <div class="st">
-          <span class="node">1</span>
-          <span class="line" aria-hidden="true"><i></i></span>
-          <div class="box spot"><h2>Discord beitreten</h2><p>Tritt dem Discord-Server der Yoyoo Community bei.</p></div>
-        </div>
-        <div class="st">
-          <span class="node">2</span>
-          <span class="line" aria-hidden="true"><i></i></span>
-          <div class="box spot"><h2>Bewerbung öffnen</h2><p>Öffne unter <em class="ch">Tickets</em> den Kanal <a class="ch" href="https://discord.com/channels/1466880593013772339/1500163504689119354" target="_blank" rel="noopener">Bewerbung</a>.</p></div>
-        </div>
-        <div class="st">
-          <span class="node">3</span>
-          <span class="line" aria-hidden="true"><i></i></span>
-          <div class="box spot"><h2>Anfrage starten</h2><p>Wähle im Ticketmenü <em class="ch">Partnerschaft</em> aus.</p></div>
+        <div class="how-intro">
+          <p>In drei Schritten zur Partnerschaft.</p>
         </div>
       </div>
+      <ol class="partner-steps" id="steps" role="list" aria-label="Schritte zur Partnerbewerbung">
+        <li class="st">
+          <span class="node" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 17A10 10 0 0 1 16 7h16a10 10 0 0 1 10 10v10a10 10 0 0 1-10 10H20L9 43l1-8a10 10 0 0 1-4-8Z"/>
+              <g fill="currentColor" stroke="none"><circle cx="16" cy="22" r="2.5"/><circle cx="24" cy="22" r="2.5"/><circle cx="32" cy="22" r="2.5"/></g>
+            </svg>
+            <span class="count">01</span>
+          </span>
+          <span class="line" aria-hidden="true"><i></i></span>
+          <div class="box"><h2>Discord beitreten</h2><p>Tritt dem Discord-Server der Yoyoo Community bei.</p></div>
+        </li>
+        <li class="st">
+          <span class="node" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 10h30a4 4 0 0 1 4 4v5a5 5 0 0 0 0 10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5a5 5 0 0 0 0-10v-5a4 4 0 0 1 4-4Z"/>
+              <path d="M30 11v4m0 7v4m0 7v4"/><path class="ticket-text" d="M14 21h9m-9 6h6" pathLength="1"/>
+            </svg>
+            <span class="count">02</span>
+          </span>
+          <span class="line" aria-hidden="true"><i></i></span>
+          <div class="box"><h2>Bewerbung öffnen</h2><p>Öffne unter <em class="ch">Tickets</em> den Kanal <a class="ch" href="https://discord.com/channels/1466880593013772339/1500163504689119354" target="_blank" rel="noopener noreferrer">Bewerbung</a>.</p></div>
+        </li>
+        <li class="st">
+          <span class="node" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 21 42 6 30 42l-8-13-6 7 1-11L5 21ZM17 25 42 6 22 29"/>
+            </svg>
+            <span class="count">03</span>
+          </span>
+          <div class="box"><h2>Anfrage starten</h2><p>Wähle im Ticketmenü <em class="ch">Partnerschaft</em> aus.</p></div>
+        </li>
+      </ol>
       <div class="how-cta"><a class="btn discord-link" href="https://discord.gg/x4PmnGVrk4" target="_blank" rel="noopener">Jetzt Discord beitreten</a> <a class="btn ghost" href="https://discord.com/channels/1466880593013772339/1500163504689119354" target="_blank" rel="noopener">Zur Bewerbung</a></div>
     </div>
   </section></main>
@@ -59,9 +77,6 @@
       <a href="vip-premium.html">VIP &amp; Premium</a>
       <a href="impressum.html">Impressum</a>
       <a href="impressum.html#datenschutz">Datenschutz</a>
-      <button type="button" class="motion" aria-label="Animationen pausieren" hidden>
-      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="pause" d="M5 4h3.3v12H5zM12 4h3.3v12H12z"/><path class="play" d="M5 3l11 7-11 7Z"/></svg>
-    </button>
     </div>
     <p>Yoyoo Community ist unabhängig von Activision und Call of Duty: Mobile.</p>
   </div>

@@ -3,11 +3,8 @@
 (() => {
   const box = document.querySelector('.flow');
   if (!box) return;
-  const control = document.querySelector('.motion');
   const media = matchMedia('(prefers-reduced-motion: reduce)');
-  const key = 'yoyoo.motion';
-  let paused = false, inView = true, frame, next = 0, last = 0, seconds = 0;
-  try { paused = sessionStorage.getItem(key) === 'off'; } catch {}
+  let inView = true, frame, next = 0, last = 0, seconds = 0;
   const canvas = box.querySelector('canvas');
   const root = document.documentElement;
   const hero = box.closest('.hero, .feature-head');
@@ -20,7 +17,7 @@
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
-        if (media.matches || paused || document.hidden || target.matches(':focus-within, :target')) continue;
+        if (media.matches || document.hidden || target.matches(':focus-within, :target')) continue;
         // Gleichzeitig sichtbare Einträge staffeln, die Texte bleiben sofort nutzbar.
         if (!target.matches('.stage, .headline, h1')) {
           target.style.setProperty('--delay', Math.min(3, step++) * 65 + 'ms');
@@ -39,10 +36,25 @@
     });
     document.querySelectorAll([
       '.headline', '.stage', 'main h1:not(.headline h1)', '.spot', '.feature-text > div',
-      '.partner-steps .st', '.how-cta', '.community-copy', '.directory > a',
+      '.how-cta', '.community-copy', '.directory > a',
       '.penalties', '.credits', '.uid-paused section > p', '.uid-paused .btn',
-      '.intro', '.how-head > p', 'footer'
+      '.intro', '.how-intro', '.formats li', 'footer'
     ].join(',')).forEach(element => observer.observe(element));
+  }
+
+  // Ein eigener Takt für den Zeitstrahl. Er bleibt unabhängig vom oberen Hintergrund sichtbar.
+  const steps = document.querySelector('#steps.partner-steps');
+  function watchTimeline() {
+    if (!steps) return;
+    function show(visible) {
+      steps.classList.toggle('in-view', visible);
+      if (visible) steps.classList.add('tracing');
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => show(entry.isIntersecting), {
+        rootMargin: '0px 0px -8% 0px'
+      }).observe(steps);
+    } else show(true);
   }
 
   // Nur die Hintergrundebenen folgen der Maus. Links und Text bleiben an ihrem Platz.
@@ -55,7 +67,7 @@
   }
   if (hero) {
     hero.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || driftFrame || paused || media.matches || !inView) return;
+      if (event.pointerType !== 'mouse' || driftFrame || media.matches || !inView) return;
       driftFrame = requestAnimationFrame(() => {
         driftFrame = 0;
         const bounds = hero.getBoundingClientRect();
@@ -71,9 +83,9 @@
   // Kurze Funken am Berührungspunkt, ohne Klicks oder Scrollgesten abzufangen.
   let sparks;
   document.addEventListener('click', event => {
-    if (paused || media.matches || !event.detail || navigator.connection?.saveData) return;
+    if (media.matches || !event.detail || navigator.connection?.saveData) return;
     if (!event.target.closest('.hero, .feature-head, .btn, .routes a, .header-invite, .text-links a') ||
-        event.target.closest('.motion') || !Element.prototype.animate) return;
+        !Element.prototype.animate) return;
     sparks?.remove();
     const burst = sparks = document.createElement('span');
     burst.className = 'tap-sparks';
@@ -180,21 +192,14 @@
   function sync() {
     cancelAnimationFrame(frame);
     last = next = 0;
-    const stopped = media.matches || paused;
-    root.classList.toggle('still', stopped);
     root.classList.toggle('scene-rest', !inView || document.hidden);
     root.classList.add('motion-ready');
-    if (stopped || !inView || document.hidden) {
+    if (media.matches || !inView || document.hidden) {
       centerScene();
       sparks?.remove();
     }
-    if (control) {
-      control.hidden = media.matches;
-      control.setAttribute('aria-label', paused ? 'Animationen fortsetzen' : 'Animationen pausieren');
-      control.title = control.getAttribute('aria-label');
-    }
     if (media.matches) canvas.hidden = true;
-    if (stopped || unavailable || !inView || document.hidden) return;
+    if (media.matches || unavailable || !inView || document.hidden) return;
     if (!gl && !setup()) {
       unavailable = true;
       sync();
@@ -202,11 +207,6 @@
     }
     frame = requestAnimationFrame(draw);
   }
-  control?.addEventListener('click', () => {
-    paused = !paused;
-    try { sessionStorage.setItem(key, paused ? 'off' : 'on'); } catch {}
-    sync();
-  });
   document.addEventListener('visibilitychange', sync);
   document.addEventListener('yoyoo:theme', sync);
   media.addEventListener('change', sync);
@@ -220,4 +220,5 @@
   }
   sync();
   watchSections();
+  watchTimeline();
 })();

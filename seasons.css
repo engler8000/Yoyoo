@@ -60,13 +60,24 @@
 .site-header { background: var(--head); }
 .header-invite { border-color: color-mix(in srgb,var(--accent) 32%,transparent); }
 .site-header nav a:not([aria-current], :hover) { color: var(--light); }
-.routes, footer { background-color: var(--panel); }
 .headline .lead { color: var(--light); }
 p:not(.eyebrow,.lead) { color: var(--soft); }
 .stage { --rim: var(--accent); }
 .flow { filter: hue-rotate(var(--hue)); }
 .hero, .feature-head {
   background: radial-gradient(ellipse 66% 104% at 75% 74%, var(--hill), var(--base) 48%, var(--mobile-bg) 74%, var(--ink));
+}
+/* Bild, Raster und Farbe gemeinsam in den nächsten Abschnitt überblenden. */
+.hero { --next-area: var(--panel); }
+.feature-head { --next-area: var(--ink); }
+:is(.hero,.feature-head)::after {
+  content: ""; pointer-events: none; position: absolute; z-index: -1;
+  inset: auto 0 -1px; height: clamp(148px, 42%, 310px);
+  background: linear-gradient(to bottom, transparent,
+    color-mix(in srgb,var(--next-area) 10%,transparent) 20%,
+    color-mix(in srgb,var(--next-area) 51%,transparent) 57%,
+    color-mix(in srgb,var(--next-area) 94%,transparent) 88%,
+    var(--next-area) 98%);
 }
 
 /* Das Hauptmotiv sitzt am Rand des Kreises. Text und Tasten bleiben frei. */
@@ -105,9 +116,13 @@ p:not(.eyebrow,.lead) { color: var(--soft); }
 :root[data-season="winter"]:not([data-theme="carnival"]) .routes::before {
   content: ""; position: absolute; top: -9px; inset-inline: 0; height: 12px;
   pointer-events: none; background: url("drift.svg") center bottom / 600px 12px repeat-x;
+  opacity: .4;
+  mask-image: radial-gradient(ellipse 14% 82% at 15% 29%, black, transparent),
+              radial-gradient(ellipse 17% 82% at 82% 29%, black, transparent);
 }
 @media (max-width: 700px) {
   .home .orbit { left: 47%; }
+  :is(.hero,.feature-head) .flow { mask-image: linear-gradient(black 58%,transparent 100%); }
   .hero, .feature-head { background: radial-gradient(ellipse 100% 52% at 60% 21%,var(--hill),var(--mobile-bg) 80%); }
   :is(.hero, .feature-head) > .wrap::after {
     width: clamp(62px,19vw,93px); left: 1%; right: auto; top: 3rem;
@@ -146,7 +161,7 @@ p:not(.eyebrow,.lead) { color: var(--soft); }
   animation: fall var(--speed) var(--start) linear infinite;
 }
 .snow {
-  z-index: 0;
+  z-index: -1;
   mask-image: linear-gradient(90deg, black, transparent 6%, transparent 48%, black 57%);
 }
 .confetti i { background: #ffe15a; border-radius: 1px; width: calc(var(--size)*.55); }
@@ -170,7 +185,6 @@ p:not(.eyebrow,.lead) { color: var(--soft); }
   from { transform: translate3d(0,0,0); opacity: .14; }
   to { transform: translate3d(var(--wind),-52px,0); opacity: .9; }
 }
-.still .weather i { animation-play-state: paused; }
 @media (max-width: 700px) {
   .weather:not(.snow) i:nth-child(even) { display:none; }
   .snow { mask-image: linear-gradient(black 16%, transparent 34%); }
