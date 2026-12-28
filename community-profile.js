@@ -23,7 +23,7 @@
     svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true'); svg.classList.add('community-icon');
     const path = document.createElementNS(svg.namespaceURI,'path'); path.setAttribute('d',paths[name] || paths.user); svg.append(path); return svg;
   }
-  document.querySelectorAll('header.nav nav a').forEach(a => {
+  document.querySelectorAll('header.nav:not(.site-header) nav a').forEach(a => {
     const key = a.getAttribute('href')?.split('.')[0];
     if (paths[key === 'index' ? 'home' : key]) a.prepend(icon(key === 'index' ? 'home' : key));
   });
@@ -36,7 +36,7 @@
   const menuPanel = document.createElement('div'); menuPanel.className = 'mobile-menu-panel';
   const menuClip = document.createElement('div'); menuClip.className = 'mobile-menu-clip';
   menu.before(menuPanel); menuPanel.append(menuClip); menuClip.append(menu);
-  const phone = window.matchMedia('(max-width: 680px)');
+  const phone = window.matchMedia(navigation.closest('.site-header') ? '(max-width: 1000px)' : '(max-width: 680px)');
   const toggle = document.createElement('button');
   toggle.type = 'button'; toggle.className = 'mobile-menu-toggle';
   menu.id = 'community-navigation';
@@ -58,13 +58,26 @@
     menu.inert = phone.matches && !expanded;
   }
   toggle.addEventListener('click',()=>setMenu(!navigation.classList.contains('mobile-menu-expanded')));
+  if (navigation.closest('.site-header')) {
+    document.addEventListener('click', event => {
+      if (!navigation.contains(event.target)) setMenu(false);
+    });
+    navigation.addEventListener('focusout', event => {
+      if (event.relatedTarget && !navigation.contains(event.relatedTarget)) setMenu(false);
+    });
+  }
   navigation.addEventListener('keydown',event=>{
     if(event.key==='Escape' && phone.matches && navigation.classList.contains('mobile-menu-expanded')) {
       setMenu(false); toggle.focus();
     }
   });
   menu.addEventListener('click',event=>{if(event.target.closest('a,button') && phone.matches)setMenu(false);});
-  phone.addEventListener('change',()=>setMenu(false));
+  phone.addEventListener('change',()=>{
+    const active = document.activeElement;
+    if (phone.matches && menu.contains(active)) toggle.focus();
+    if (!phone.matches && active === toggle) (current || menu.querySelector('a')).focus();
+    setMenu(false);
+  });
   navigation.classList.add('mobile-menu-ready'); setMenu(false);
   let avatar = '', avatarUser = '', loadId = 0, editing = false;
   const safeImage = value => typeof value === 'string' && value.length <= 100000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value);

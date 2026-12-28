@@ -1,0 +1,240 @@
+/* Profil und Spielerverzeichnis */
+.profile-shell, .uid-main > .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2.5rem, 6vw, 6rem);
+}
+.profile-heading > .community-icon { display: none; }
+.profile-heading h1, .uid-main h1 {
+  font: 400 clamp(3rem, 5.2vw, 5rem)/1.06 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.profile-heading p, .uid-lead {
+  margin: 1.25rem 0 0;
+  max-width: 40ch;
+  color: var(--muted);
+}
+.profile-shell, .account-dialog, .uid-main {
+  --inset: clamp(1.125rem, 2.5vw, 2rem);
+  --warning: #ff9a91;
+  overflow-wrap: anywhere;
+}
+
+/* Das gleiche Formular erscheint als Dialog und direkt auf der Profilseite. */
+.account-dialog {
+  width: min(34rem, 100% - 2rem);
+  max-height: 90dvh;
+  min-width: 0;
+  margin: auto;
+  padding: var(--inset);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--text);
+  scroll-margin-top: 6rem;
+}
+.account-dialog.profile-inline {
+  position: static;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: visible;
+}
+.account-close {
+  position: absolute;
+  top: .5rem;
+  right: .5rem;
+  width: 44px;
+  height: 44px;
+  font: 400 1.8rem/1 var(--body);
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.account-close:hover { color: var(--text); }
+#account-title { margin: 0 2rem 1rem 0; font-size: 2rem; }
+.account-dialog :is(h3, .community-card-heading h2), .uid-panel h2 {
+  margin: 0;
+  font: 700 1.375rem/1.2 var(--body);
+  letter-spacing: -.015em;
+  text-transform: none;
+}
+.account-dialog p, .uid-panel p {
+  margin: .5rem 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.account-dialog label, .uid-panel label {
+  display: block;
+  color: var(--text);
+  margin-top: 1rem;
+  font-size: .9375rem;
+  font-weight: 700;
+}
+.account-dialog input, .uid-panel input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: .625rem .75rem;
+  margin-top: .375rem;
+  border: 1px solid #57605a;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--text);
+  font: 500 1rem/1.4 var(--body);
+}
+.account-dialog input:read-only:not([type=file]) { color: var(--muted); }
+:is(.account-dialog, .uid-main) .btn {
+  max-width: 100%;
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+  gap: .5rem;
+}
+:is(.account-dialog, .uid-panel) .btn { margin-top: .875rem; }
+:is(.account-dialog, .uid-panel) .btn + .btn { margin-inline-start: .5rem; }
+#account-entry .btn, #account-code-form [type=submit] { width: 100%; }
+#account-discord-login + p {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.account-dialog :is(.account-mail-hint, #username-hint, #account-delete-note, #profile-session) {
+  font-size: .9rem;
+}
+.account-dialog [role=status], .uid-status {
+  margin: 1rem 0 0;
+  color: var(--accent);
+}
+.account-dialog [role=status]:empty, .uid-status:empty { display: none; }
+#account-status.error { color: var(--warning); }
+
+/* Angemeldete Mitglieder */
+.account-dialog section, .uid-main section { padding: 0; }
+.account-dialog :is(.community-card + .community-card, .profile-connections, .profile-uid-panel) {
+  margin-top: 1.625rem;
+  padding-top: 1.625rem;
+  border-top: 1px solid var(--line);
+}
+.community-card-heading, .profile-uid-panel h3 {
+  display: flex;
+  gap: .75rem;
+  align-items: baseline;
+}
+.community-card-heading > svg, .profile-uid-panel h3 svg { color: var(--accent); align-self: flex-start; }
+.profile-avatar-editor {
+  display: flex;
+  gap: 1.25rem;
+  margin: .875rem 0 1.5rem;
+}
+.profile-avatar-editor > div { min-width: 0; flex: 1; }
+.profile-avatar-editor label { margin: 0; }
+.profile-avatar-preview {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.profile-avatar-preview img { width: 100%; height: 100%; object-fit: cover; }
+#profile-avatar-file { padding: .375rem; font-size: .875rem; }
+#profile-avatar-file::file-selector-button {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: .5rem;
+  margin-inline-end: .625rem;
+  cursor: pointer;
+}
+#account-email-display, #profile-uid-current { color: var(--text); }
+#account-delete, #profile-uid-delete, #uid-delete {
+  color: var(--warning);
+  border-color: currentColor;
+  background: transparent;
+}
+:is(#account-delete, #profile-uid-delete, #uid-delete):hover {
+  background: var(--warning);
+  color: var(--ink);
+}
+
+/* Verzeichnis und veröffentlichte UID */
+.uid-main > .wrap { grid-template-rows: repeat(4, auto) 1fr; }
+.uid-main > .wrap > * { grid-column: 1; min-width: 0; }
+.uid-main > .wrap > .uid-list { grid-area: 1 / 2 / -1 / 3; }
+.uid-lead { margin: 0 0 1.125rem; }
+.uid-main .uid-notice, .uid-main .uid-panel {
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.uid-notice p { margin: 0 0 .875rem; }
+.uid-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .875rem; }
+.uid-list > * { grid-column: 1 / -1; margin: 0; }
+.uid-list > p { color: var(--muted); font-size: 1rem; }
+.uid-list strong { color: var(--text); }
+.uid-search { position: relative; }
+.uid-search svg {
+  position: absolute;
+  top: 50%;
+  left: 1rem;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+#uid-search {
+  width: 100%;
+  min-height: 50px;
+  padding: .75rem 1rem .75rem 3rem;
+  border: 1px solid #57605a;
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--text);
+  font: 500 1rem/1.4 var(--body);
+}
+#uid-search::placeholder { opacity: 1; color: var(--muted); }
+#uid-count { grid-column: 1; font: 500 .8125rem/1.5 var(--mono); }
+#uid-reload { grid-column: 2; }
+.uid-table { width: 100%; table-layout: fixed; border-collapse: collapse; text-align: left; }
+.uid-table :is(th, td) { padding: 1rem .625rem; border-bottom: 1px solid var(--line); }
+.uid-table th {
+  background: var(--panel);
+  color: var(--muted);
+  font: 500 .75rem/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .035em;
+}
+.uid-table td:last-child {
+  font: 500 .9375rem/1.5 var(--mono);
+  user-select: all;
+}
+.uid-discord-profile { text-decoration: underline; text-underline-offset: .2em; }
+#uid-empty { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 58rem) {
+  .profile-shell, .uid-main > .wrap { display: flex; flex-direction: column; align-items: stretch; }
+  .profile-heading p, .uid-lead { max-width: 58ch; }
+}
+@media (max-width: 36rem) {
+  .profile-heading h1, .uid-main h1 { font-size: clamp(2.375rem, 10vw, 3rem); }
+  .profile-avatar-editor { flex-direction: column; }
+  :is(.account-dialog, .uid-panel) .btn { width: 100%; }
+  :is(.account-dialog, .uid-panel) .btn + .btn { margin-inline-start: 0; }
+  .uid-table :is(th, td) { padding-inline: .25rem; }
+  .uid-table td:last-child { font-size: clamp(.75rem, 3.2vw, .9375rem); }
+  .uid-table th:last-child { width: 57%; }
+}

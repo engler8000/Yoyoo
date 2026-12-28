@@ -18,7 +18,7 @@
   }
   function state() {
     const auth=window.YoyooAuth, user=auth.user();
-    mine=rows.find(r=>r.user_id===user?.id)||null;
+    mine=user?.id ? rows.find(r=>r.user_id===user.id)||null : null;
     if(mine||!auth.canPublish()) adding=false;
     $('uid-notice').hidden=!loaded||!!mine||adding;
     $('uid-notice-text').textContent=user?'Du hast noch keine UID veröffentlicht.':'Füge deine CODM-UID zur Liste hinzu.';
@@ -58,16 +58,31 @@
     }
     $('uid-empty').hidden=visibleRows.length>0||!loaded;
     $('uid-empty').textContent=rows.length===0?'Noch keine UIDs eingetragen.':'Keine passenden Discord-Benutzernamen gefunden.';
-    $('uid-count').textContent=loaded?(query?visibleRows.length+' von '+rows.length+' Einträgen':rows.length+' Einträge'):'';state();
+    $('uid-count').textContent=loaded?(query?visibleRows.length+' von '+rows.length:rows.length===1?'1 Eintrag':rows.length+' Einträge'):'';state();
   }
   async function load() {
     const current=++generation;
+    $('uid-rows').setAttribute('aria-busy','true');
+    $('uid-reload').disabled=true;
+    status('UID-Liste wird geladen …');
     try {
       const data=await api('yoyoo_uids?select=user_id,discord_id,discord_name,uid,updated_at&order=updated_at.desc&limit=1000');
       if(current!==generation)return;
       if(!Array.isArray(data))throw new Error('Ungültige Antwort der UID-Liste.');
       rows=data;loaded=true;render();status('');
-    }catch(e){if(current===generation)status(e.message);}
+    }catch(e){
+      if(current===generation) {
+        loaded=false;
+        render();
+        status((rows.length?'Die angezeigten Einträge sind möglicherweise veraltet. ':'')+
+          'Die UID-Liste konnte nicht geladen werden. Versuche es mit „Liste neu laden“ erneut.');
+      }
+    }finally{
+      if(current===generation) {
+        $('uid-rows').setAttribute('aria-busy','false');
+        $('uid-reload').disabled=false;
+      }
+    }
   }
   $('uid-add').addEventListener('click',()=>{
     if(!loaded||mine)return;
@@ -87,15 +102,21 @@
     if(!/^[0-9]{19}$/.test(uid)){status('Die CODM-UID muss aus 19 Ziffern bestehen.');return;}
     if(!window.YoyooAuth.canPublish()){status('Bitte melde dich zuerst mit Discord an.');return;}
     saving=true;$('uid-save').disabled=true;
-    try{await api('rpc/yoyoo_save_uid',{new_uid:uid});window.dispatchEvent(new Event('yoyoo-uid-changed'));await load();if(loaded&&mine)status('Deine UID ist jetzt in der Liste.');}catch(e){status(e.message);}finally{saving=false;$('uid-save').disabled=false;}
+    try{await api('rpc/yoyoo_save_uid',{new_uid:uid});await refreshAfterChange();if(loaded&&mine)status('Deine UID ist jetzt in der Liste.');}catch(e){status(e.message);}finally{saving=false;$('uid-save').disabled=false;}
   });
   $('uid-delete').addEventListener('click',async()=>{
     if(saving)return;saving=true;$('uid-delete').disabled=true;
-    try{await api('rpc/yoyoo_delete_uid',{});window.dispatchEvent(new Event('yoyoo-uid-changed'));await load();}catch(e){status(e.message);}finally{saving=false;$('uid-delete').disabled=false;}
+    try{await api('rpc/yoyoo_delete_uid',{});await refreshAfterChange();}catch(e){status(e.message);}finally{saving=false;$('uid-delete').disabled=false;}
   });
   $('uid-search').addEventListener('input',render);
   $('uid-reload').addEventListener('click',load);
-  window.addEventListener('yoyoo-uid-changed',load);
+  function refreshAfterChange() {
+    window.dispatchEvent(new CustomEvent('yoyoo-uid-changed',{detail:{source:'directory'}}));
+    return load();
+  }
+  window.addEventListener('yoyoo-uid-changed',event=>{
+    if(event.detail?.source!=='directory') load();
+  });
   window.addEventListener('yoyoo-auth-changed',()=>{adding=false;state();load();});
   window.yoyooAuthReady.then(()=>{state();load();});
 })();
