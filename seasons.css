@@ -22,6 +22,7 @@
   --hill: #9c4d1f; --base: #3a4624; --mobile-bg: #1b2c19; --hue: -95deg;
 }
 :root[data-season="winter"] { --accent: #6aeac1; --hill: #137964; --hue: 9deg; }
+:root[data-theme="winter"] { --art: url("crystal.svg"); }
 :root[data-theme="easter"] {
   --art: url("bunny.svg"); --accent: #9ef3a1; --hill: #518948; --base: #125138; --hue: -30deg;
 }
@@ -175,3 +176,66 @@ p:not(.eyebrow,.lead) { color: var(--soft); }
   .snow { mask-image: linear-gradient(black 16%, transparent 34%); }
 }
 @media print, (prefers-reduced-motion: reduce) { .weather { display: none; } }
+
+/* Unterschiedliche Bewegungen für hängende, schwebende und stehende Motive. */
+@keyframes sway {
+  0%,100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
+}
+@keyframes drift {
+  0%,100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 3px -8px; rotate: 3deg; }
+}
+@keyframes tumble {
+  0%,100% { translate: -5px -5px; rotate: -9deg; }
+  48% { translate: 4px 5px; rotate: 10deg; }
+  76% { translate: -3px 1px; rotate: -4deg; }
+}
+@keyframes hop {
+  0%,50%,77%,100% { translate: 0 0; rotate: 0deg; }
+  57% { translate: 0 -7%; rotate: -3deg; }
+  64% { translate: 0 0; rotate: 1deg; }
+  70% { translate: 0 -3%; rotate: 1deg; }
+}
+@keyframes pumpkin {
+  0%,53%,87%,100% { rotate: 0deg; }
+  61% { rotate: -4deg; }
+  70% { rotate: 3deg; }
+  80% { rotate: -1deg; }
+}
+@keyframes bloom {
+  0%,100% { scale: .96; rotate: -3deg; }
+  50% { scale: 1.04; rotate: 3deg; }
+}
+@keyframes sparkle {
+  0%,100% { scale: .92; opacity: .76; rotate: -2deg; }
+  46% { scale: 1.08; opacity: 1; rotate: 3deg; }
+}
+@keyframes crystal-turn {
+  to { rotate: 1turn; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="spring"] { --movement: sway 5.5s; --pivot: 16% 88%; }
+  :root[data-theme="summer"] { --movement: drift 6s; }
+  :root[data-theme="autumn"] { --movement: tumble 6.4s; }
+  :root[data-theme="winter"] { --movement: crystal-turn 23s linear; }
+  :root[data-theme="easter"] { --movement: hop 4.2s; --pivot: 50% 94%; }
+  :root[data-theme="valentine"] { --movement: drift 4.8s; }
+  :root[data-theme="carnival"] { --movement: tumble 4.2s; }
+  :root[data-theme="pentecost"] { --movement: bloom 5.6s; }
+  :root[data-theme="midsummer"] { --movement: sway 5s; --pivot: 50% 91%; }
+  :root[data-theme="halloween"] { --movement: pumpkin 4.3s; --pivot: 50% 92%; }
+  :root[data-theme="lanterns"] { --movement: sway 4.5s; --pivot: 50% 7%; }
+  :root[data-theme="christmas"] { --movement: sway 5s; --pivot: 50% 12%; }
+  :root[data-theme="nicholas"] { --movement: sway 4s; --pivot: 22% 30%; }
+  :root[data-theme="newyear"] { --movement: sparkle 3s; }
+  .motion-ready :is(.hero > .wrap, .feature-head > .wrap, .subpage-intro, .uid-paused .eyebrow)::after {
+    transform-origin: var(--pivot, 50% 50%);
+    animation: var(--movement, drift 6s) infinite var(--scene-state);
+  }
+  .motion-ready[data-theme="easter"] .stage::before {
+    transform-origin: center bottom;
+    animation: sway 3.2s ease-in-out infinite var(--scene-state);
+  }
+  .scene-rest .weather i { animation-play-state: paused; }
+}

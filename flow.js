@@ -9,19 +9,27 @@
   let paused = false, inView = true, frame, next = 0, last = 0, seconds = 0;
   try { paused = sessionStorage.getItem(key) === 'off'; } catch {}
   const canvas = box.querySelector('canvas');
+  const root = document.documentElement;
+  const hero = box.closest('.hero, .feature-head');
 
   // Alles bleibt auch ohne JavaScript sichtbar. Nur beim ersten Eintritt bewegen.
   function watchSections() {
     if (!('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(entries => {
+      let step = 0;
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         observer.unobserve(target);
         if (media.matches || paused || document.hidden || target.matches(':focus-within, :target')) continue;
+        // Gleichzeitig sichtbare Einträge staffeln, die Texte bleiben sofort nutzbar.
+        if (!target.matches('.stage, .headline, h1')) {
+          target.style.setProperty('--delay', Math.min(3, step++) * 65 + 'ms');
+        }
         target.classList.add('arrive');
         const finish = event => {
           if (event.target !== target || event.animationName !== 'arrive') return;
           target.classList.remove('arrive');
+          target.style.removeProperty('--delay');
           target.removeEventListener('animationend', finish);
           target.removeEventListener('animationcancel', finish);
         };
@@ -32,9 +40,61 @@
     document.querySelectorAll([
       '.headline', '.stage', 'main h1:not(.headline h1)', '.spot', '.feature-text > div',
       '.partner-steps .st', '.how-cta', '.community-copy', '.directory > a',
-      '.penalties', '.credits', '.uid-paused .btn', 'footer'
+      '.penalties', '.credits', '.uid-paused section > p', '.uid-paused .btn',
+      '.intro', '.how-head > p', 'footer'
     ].join(',')).forEach(element => observer.observe(element));
   }
+
+  // Nur die Hintergrundebenen folgen der Maus. Links und Text bleiben an ihrem Platz.
+  let driftFrame = 0;
+  function centerScene() {
+    cancelAnimationFrame(driftFrame);
+    driftFrame = 0;
+    hero?.style.removeProperty('--orbit-x');
+    hero?.style.removeProperty('--orbit-y');
+  }
+  if (hero) {
+    hero.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || driftFrame || paused || media.matches || !inView) return;
+      driftFrame = requestAnimationFrame(() => {
+        driftFrame = 0;
+        const bounds = hero.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - .5;
+        const y = (event.clientY - bounds.top) / bounds.height - .5;
+        hero.style.setProperty('--orbit-x', (x * 28).toFixed(1) + 'px');
+        hero.style.setProperty('--orbit-y', (y * 19).toFixed(1) + 'px');
+      });
+    }, { passive: true });
+    hero.addEventListener('pointerleave', centerScene);
+  }
+
+  // Kurze Funken am Berührungspunkt, ohne Klicks oder Scrollgesten abzufangen.
+  let sparks;
+  document.addEventListener('click', event => {
+    if (paused || media.matches || !event.detail || navigator.connection?.saveData) return;
+    if (!event.target.closest('.hero, .feature-head, .btn, .routes a, .header-invite, .text-links a') ||
+        event.target.closest('.motion') || !Element.prototype.animate) return;
+    sparks?.remove();
+    const burst = sparks = document.createElement('span');
+    burst.className = 'tap-sparks';
+    burst.setAttribute('aria-hidden', 'true');
+    burst.style.left = event.clientX + 'px';
+    burst.style.top = event.clientY + 'px';
+    document.body.append(burst);
+    for (let n = 0; n < 9; n++) {
+      const spark = document.createElement('i');
+      burst.append(spark);
+      const angle = n * 40 + Math.random() * 12;
+      const distance = 28 + Math.random() * 31;
+      const turn = 'rotate(' + angle + 'deg) ';
+      spark.animate([
+        { transform: turn + 'translateY(-8px) scale(.5)', opacity: .8 },
+        { transform: turn + 'translateY(-21px)', opacity: 1, offset: .24 },
+        { transform: turn + 'translateY(-' + distance + 'px) scale(.25)', opacity: 0 }
+      ], { duration: 480, easing: 'cubic-bezier(.15,.55,.3,1)' });
+    }
+    setTimeout(() => burst.remove(), 510);
+  });
   let gl, program, time, unavailable = navigator.connection?.saveData;
   function compile(kind, code) {
     const shader = gl.createShader(kind);
@@ -80,7 +140,7 @@
         return v;
       }
       void main() {
-        float t = time * .095;
+        float t = time * .145;
         vec2 p = (uv - vec2(.55,.45)) * vec2(3.2,1.7);
         vec2 drift = vec2(.68*t,.22*t);
         vec2 wind = vec2(cloud(p+drift),cloud(p+vec2(3.1,-.28*t)));
@@ -121,7 +181,13 @@
     cancelAnimationFrame(frame);
     last = next = 0;
     const stopped = media.matches || paused;
-    document.documentElement.classList.toggle('still', stopped);
+    root.classList.toggle('still', stopped);
+    root.classList.toggle('scene-rest', !inView || document.hidden);
+    root.classList.add('motion-ready');
+    if (stopped || !inView || document.hidden) {
+      centerScene();
+      sparks?.remove();
+    }
     if (control) {
       control.hidden = media.matches;
       control.setAttribute('aria-label', paused ? 'Animationen fortsetzen' : 'Animationen pausieren');

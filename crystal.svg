@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" fill="none">
+  <title>Schneekristall</title>
+  <defs>
+    <path id="arm" d="M0 0V-54M-12-47L0-35 12-47M-14-31L0-20 14-31" stroke="#dcfff8" stroke-linecap="round" stroke-linejoin="round" stroke-width="4.3"/>
+  </defs>
+  <g transform="translate(80 80)">
+    <use xlink:href="#arm" transform="rotate(0)"/>
+    <use xlink:href="#arm" transform="rotate(60)"/>
+    <use xlink:href="#arm" transform="rotate(120)"/>
+    <use xlink:href="#arm" transform="rotate(180)"/>
+    <use xlink:href="#arm" transform="rotate(240)"/>
+    <use xlink:href="#arm" transform="rotate(300)"/>
+    <path stroke="#78eac9" stroke-width="3" d="M0-20 17-10 17 10 0 20 -17 10 -17-10Z"/>
+    <circle r="5" fill="#fff"/>
+  </g>
+  <path d="M31 11Q32 24 42 25Q32 26 31 39Q30 26 20 25Q30 24 31 11M135 111Q136 128 148 129Q136 130 135 147Q134 130 122 129Q134 128 135 111" fill="#fff"/>
+</svg>
