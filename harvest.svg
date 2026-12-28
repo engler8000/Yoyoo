@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Herbstlaub</title>
+<defs><g id="leaf">
+<path d="M0 52L-44 56L-36 43L-74 17L-58 13L-60-9L-32 1L-30-13L-19 0L-25-48L-11-40L0-70L14-42L29-49L20-1L32-17L37-3L66-9L60 13L75 17L38 44L43 56Z" fill="currentColor"/>
+<path stroke="#874125" stroke-width="4" fill="none" d="M0 74V-44M0 41L-46 12M0 41L49 10M0 11L-13-15M0 11L14-15"/></g></defs>
+<use xlink:href="#leaf" transform="translate(120 87) rotate(21)" color="#f78a42"/>
+<use xlink:href="#leaf" transform="translate(59 125) rotate(-38) scale(.72)" color="#ffca59"/>
+<path d="M38 73Q12 56 24 32Q53 51 38 73M132 171Q153 139 181 155Q171 183 132 171" fill="#f3a343"/>
+</svg>

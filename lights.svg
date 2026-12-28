@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Bunte Laternen im November</title>
+<defs>
+<g id="lamp">
+<path d="M-23-40Q0-110 23-40" fill="none" stroke="#c39563" stroke-width="3"/>
+<path d="M-19-49H19Q73-5 23 43H-23Q-73-5-19-49Z" fill="currentColor" stroke="#6c3e21" stroke-width="3"/>
+<ellipse cy="-3" rx="22" ry="44" fill="#ffe080"/>
+<path fill="none" stroke-width="2" stroke="#73331e" opacity=".66" d="M-31-36Q0-28 31-36M-39-21Q0-12 39-21M-42-5Q0 3 42-5M-39 9Q0 19 39 9M-34 25Q0 34 34 25"/>
+<path stroke="#b04027" stroke-width="8" d="M-21-46H21M-22 41H22M0 41V68M-5 59L-7 70M5 59L7 70"/>
+</g></defs>
+<use xlink:href="#lamp" transform="translate(143 74) rotate(10) scale(.84)" color="#ffad3f"/>
+<use xlink:href="#lamp" transform="translate(66 108) rotate(-9) scale(1.11)" color="#ff764e"/>
+<path d="M94 3Q96 17 106 18Q95 19 94 32Q93 20 82 18Q94 16 94 3M162 135Q164 158 177 160Q164 161 162 178Q160 162 146 160Q160 159 162 135" fill="#fff09f"/>
+</svg>

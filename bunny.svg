@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 270" fill="none">
+  <title>Osterhase mit Headset und bemalten Eiern</title>
+  <defs>
+    <linearGradient id="fur" x1=".35" y1=".1" x2=".6" y2="1">
+      <stop stop-color="#fffdf3"/><stop offset=".76" stop-color="#fff1d9"/><stop offset="1" stop-color="#e7bfa6"/>
+    </linearGradient>
+    <linearGradient id="egg" x1=".15" y1="0" x2="1" y2="1">
+      <stop stop-color="#a1ffd7"/><stop offset=".55" stop-color="#3fd7a6"/><stop offset="1" stop-color="#009781"/>
+    </linearGradient>
+    <path id="petal" d="M0 0C-12-9 5-18 2-4Z" fill="#ffffec"/>
+    <g id="flower">
+      <use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/>
+      <use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/><circle r="4.3" fill="#ffb632"/>
+    </g>
+    <path id="shine" d="M0-12Q1-1 9 0Q1 1 0 12Q-1 1-9 0Q-1-1 0-12" fill="#fff5a9"/>
+  </defs>
+  <ellipse cx="130" cy="247" rx="112" ry="12" fill="#051c17" opacity=".46"/>
+  <path d="M83 244Q34 238 15 189Q43 190 51 203Q44 184 49 164Q75 169 83 244M179 237Q176 178 215 160Q219 188 208 198Q226 177 250 187Q237 229 179 237" fill="#318951"/>
+  <path d="M81 241Q50 224 31 200M190 230Q197 210 235 194" stroke="#a9df76" stroke-width="3"/>
+  <g stroke="#183e35" stroke-width="4" stroke-linejoin="round">
+    <path d="M61 220Q67 168 104 146H166Q201 179 201 231Q139 254 61 220Z" fill="url(#fur)"/>
+    <path d="M88 101C57 79 48 16 70 10C93 3 114 56 113 88M145 86C146 17 197-9 202 27C206 61 175 90 166 100" fill="url(#fur)"/>
+  </g>
+  <path d="M96 88C76 69 60 17 76 25Q95 37 102 87M155 88C162 26 201 3 188 45Q181 69 163 89" fill="#f3a4a2"/>
+  <path d="M61 130C51 68 180 33 197 130" stroke="#123f37" stroke-width="17"/>
+  <path d="M61 130C51 68 180 33 197 130" stroke="#52d8a4" stroke-width="6"/>
+  <path d="M65 124C65 93 98 75 119 78L115 71Q129 69 141 78C177 77 192 108 193 129L202 136L197 139C208 164 170 184 129 184C73 184 58 161 61 143L54 140Z" fill="url(#fur)" stroke="#173f36" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M77 130C82 107 109 98 130 117C146 95 179 110 182 128Q187 165 130 178Q69 165 77 130" fill="#fffdf2"/>
+  <g stroke="#103b35" stroke-width="4" fill="#23735f">
+    <rect x="45" y="111" width="25" height="43" rx="11" transform="rotate(-9 58 133)"/>
+    <rect x="187" y="111" width="25" height="43" rx="11" transform="rotate(8 199 132)"/>
+    <path d="M202 144Q196 170 163 167" fill="none" stroke-linecap="round"/>
+    <rect x="154" y="163" width="16" height="7" rx="3.5"/>
+  </g>
+  <path d="M51 121L54 139M205 121L202 139" stroke="#82f7cd" stroke-width="4" stroke-linecap="round"/>
+  <g fill="#283431">
+    <ellipse cx="100" cy="130" rx="6.8" ry="9"/><ellipse cx="158" cy="130" rx="6.8" ry="9"/>
+  </g>
+  <g fill="white"><circle cx="102" cy="127" r="2.4"/><circle cx="160" cy="127" r="2.4"/></g>
+  <path d="M124 138Q129 134 134 138L129 143Z" stroke="#d97570" stroke-width="3" stroke-linejoin="round" fill="#d97570"/>
+  <path d="M119 147Q124 153 129 144Q135 153 140 147" stroke="#43302c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M84 145L94 144M165 144L175 145" stroke="#f6b6ac" stroke-width="8" stroke-linecap="round"/>
+  <path d="M94 221C94 199 114 168 130 168C149 168 167 203 167 221C167 266 94 266 94 221" fill="url(#egg)" stroke="#174636" stroke-width="4"/>
+  <path d="M107 192Q128 205 152 192M100 229Q129 243 161 229" stroke="#fff9cd" stroke-width="6"/>
+  <path d="M101 208L114 219L129 207L144 219L159 208" stroke="#fff9cd" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M76 191C70 206 81 222 95 220C116 215 105 190 93 192M186 189C194 208 177 223 165 219C148 213 155 189 169 192" fill="url(#fur)" stroke="#4e6552" stroke-width="3.5" stroke-linecap="round"/>
+  <g transform="rotate(-20 65 228)">
+    <path d="M38 228Q42 188 65 188Q86 190 91 228C94 267 37 266 38 228" fill="#f893a0" stroke="#264838" stroke-width="3.5"/>
+    <path d="M42 216Q61 231 88 216" stroke="#fff3d4" stroke-width="6"/>
+    <g fill="#fff3d4"><circle cx="58" cy="206" r="4"/><circle cx="73" cy="210" r="4"/><circle cx="67" cy="238" r="4"/><circle cx="51" cy="233" r="4"/></g>
+  </g>
+  <g transform="rotate(20 196 233)">
+    <path d="M171 230C172 211 186 194 196 194C214 194 222 220 222 233C222 265 170 265 171 230" fill="#ffbe47" stroke="#264838" stroke-width="3.5"/>
+    <path d="M175 219L184 228L196 219L207 228L217 219M174 237Q193 248 218 237" stroke="#fff4cc" stroke-width="5"/>
+  </g>
+  <path d="M21 248L15 231Q35 231 50 245L40 229Q64 241 72 257Q41 258 21 248M193 253Q199 236 227 231L222 241L249 226Q245 253 193 253M62 258L84 244L86 251L104 226L99 248L121 236L116 248Q152 235 164 248L174 237L194 259Z" fill="#5caf52"/>
+  <use xlink:href="#flower" transform="translate(36 234) scale(.87)"/><use xlink:href="#flower" transform="translate(104 251)"/>
+  <use xlink:href="#flower" transform="translate(227 233) scale(1.05)"/><use xlink:href="#flower" transform="translate(172 252) scale(.75)"/>
+  <use xlink:href="#shine" transform="translate(29 86)"/><use xlink:href="#shine" transform="translate(226 72) scale(.8)"/>
+  <use xlink:href="#shine" transform="translate(217 59) scale(.4)"/>
+</svg>

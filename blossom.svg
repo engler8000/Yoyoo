@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Blühender Frühlingszweig</title>
+<defs>
+<path id="petal" d="M0 0C-17-10-12-29-3-22L0-19L4-23C14-27 16-6 0 0" fill="#ffcacd"/>
+<g id="flower"><use xlink:href="#petal" transform="rotate(0)"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/><circle r="8" fill="#fff5ce"/><circle r="4" fill="#ff9940"/></g>
+<path id="leaf" d="M0 0Q-10-27 20-46Q36-17 0 0" fill="#95de76"/>
+</defs>
+<path d="M14 181Q103 162 151 29M44 168Q70 139 71 85M95 121Q130 109 173 110" stroke="#8f693e" stroke-width="6" fill="none"/>
+<use xlink:href="#leaf" transform="translate(57 146) rotate(-65)"/><use xlink:href="#leaf" transform="translate(100 130) rotate(78)"/>
+<use xlink:href="#leaf" transform="translate(132 74) rotate(23) scale(.83)"/><use xlink:href="#leaf" transform="translate(121 90) rotate(-52)"/>
+<use xlink:href="#flower" transform="translate(65 94) scale(.95)"/><use xlink:href="#flower" transform="translate(111 112) scale(1.4)"/>
+<use xlink:href="#flower" transform="translate(68 150) rotate(20) scale(1.05)"/><use xlink:href="#flower" transform="translate(145 39) scale(.85)"/><use xlink:href="#flower" transform="translate(164 106) scale(.65)"/>
+<path d="M17 56Q24 35 39 44Q41 58 17 56M174 143Q190 149 181 162Q170 161 174 143" fill="#ffd7d9"/>
+</svg>

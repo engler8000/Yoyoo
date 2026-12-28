@@ -1,0 +1,177 @@
+/* Das Datum gilt für die ganze Seite. Die saisonale Grundfarbe bleibt auch an Feiertagen erkennbar. */
+:root {
+  --art: none;
+  --mobile-bg: #032819;
+  --hill: #127654;
+  --base: #064531;
+  --hue: 0deg;
+  --head: var(--ink);
+  --light: #d2ecdf;
+  --soft: #cce2d7;
+}
+:root[data-season="spring"] {
+  --art: url("blossom.svg"); --accent: #94ee95; --hill: #24784c; --base: #104831; --hue: -17deg;
+}
+:root[data-season="summer"] {
+  --art: url("solstice.svg"); --accent: #5cf4ca; --ink: #031e1b; --panel: #06302b; --line: #205a50;
+  --hill: #158878; --base: #035348; --mobile-bg: #062b24; --hue: 19deg;
+}
+:root[data-season="autumn"] {
+  --art: url("harvest.svg"); --accent: #ffbf6a; --ink: #101e13; --panel: #1c301e; --line: #455536;
+  --light: #f0ead4; --soft: #e0e6d3; --muted: #becdae;
+  --hill: #9c4d1f; --base: #3a4624; --mobile-bg: #1b2c19; --hue: -95deg;
+}
+:root[data-season="winter"] { --accent: #6aeac1; --hill: #137964; --hue: 9deg; }
+:root[data-theme="easter"] {
+  --art: url("bunny.svg"); --accent: #9ef3a1; --hill: #518948; --base: #125138; --hue: -30deg;
+}
+:root[data-theme="halloween"] {
+  --art: url("lantern.svg"); --accent: #ffab4a; --ink: #100b07; --panel: #21150c; --line: #553b23;
+  --light: #fff3e1; --soft: #f7e1ce; --muted: #d6bea6; --head: #1d1007;
+  --hill: #8d400b; --base: #45240c; --mobile-bg: #271509; --hue: -114deg;
+}
+:root[data-theme="christmas"] {
+  --art: url("holly.svg"); --accent: #fbe08d; --hill: #17764f; --base: #084332; --hue: -4deg;
+}
+:root[data-theme="newyear"] {
+  --art: url("celebration.svg"); --accent: #ffdc84; --ink: #051820; --panel: #092733; --line: #244552;
+  --hill: #115971; --base: #103542; --mobile-bg: #07222c; --hue: 53deg;
+}
+:root[data-theme="valentine"] {
+  --art: url("valentine.svg"); --accent: #ffb6b9; --hill: #8c4a49; --base: #413127; --hue: -148deg;
+}
+:root[data-theme="carnival"] {
+  --art: url("carnival.svg"); --accent: #ffcf65; --hill: #02927d; --base: #08483f; --hue: 21deg;
+}
+:root[data-theme="pentecost"] {
+  --art: url("peony.svg"); --accent: #ffb8a5; --hill: #337955; --base: #124336; --hue: -13deg;
+}
+:root[data-theme="midsummer"] {
+  --art: url("midsummer.svg"); --accent: #ffdd73; --hill: #d08734; --base: #315934; --hue: -68deg;
+}
+:root[data-theme="lanterns"] {
+  --art: url("lights.svg"); --accent: #ffd887; --ink: #0a1921; --panel: #132933; --line: #3a4e56;
+  --hill: #955327; --base: #2f3a34; --mobile-bg: #13262b; --hue: -91deg;
+}
+:root[data-theme="nicholas"] {
+  --art: url("stocking.svg"); --accent: #ffd9a1; --hill: #1a7155; --base: #104638; --hue: -7deg;
+}
+.site-header { background: var(--head); }
+.header-invite { border-color: color-mix(in srgb,var(--accent) 32%,transparent); }
+.site-header nav a:not([aria-current], :hover) { color: var(--light); }
+.routes, footer { background-color: var(--panel); }
+.headline .lead { color: var(--light); }
+p:not(.eyebrow,.lead) { color: var(--soft); }
+.stage { --rim: var(--accent); }
+.flow { filter: hue-rotate(var(--hue)); }
+.hero, .feature-head {
+  background: radial-gradient(ellipse 66% 104% at 75% 74%, var(--hill), var(--base) 48%, var(--mobile-bg) 74%, var(--ink));
+}
+
+/* Das Hauptmotiv sitzt am Rand des Kreises. Text und Tasten bleiben frei. */
+:is(.hero, .feature-head) > .wrap::after, .subpage-intro::after, .uid-paused .eyebrow::after {
+  content: ""; pointer-events: none; background: var(--art) center/contain no-repeat; aspect-ratio: 1;
+}
+:is(.hero, .feature-head) > .wrap::after {
+  position: absolute; width: min(12%,140px); right: .6%; top: 13%;
+}
+:root:is([data-theme="easter"],[data-theme="halloween"]) :is(.hero, .feature-head) > .wrap::after {
+  width: min(20%,238px); left: 52%; top: auto; bottom: 3%;
+  filter: drop-shadow(0 6px 6px #001c2136);
+}
+:root[data-theme="easter"] .stage::before {
+  content: ""; position: absolute; background: url("eggs.svg") center/contain no-repeat;
+  width: 15%; aspect-ratio: 1; top: 10%; right: 7%; transform: rotate(12deg);
+}
+@media (min-width: 701px) {
+  .feature-head > .wrap::after,
+  :root:is([data-theme="easter"],[data-theme="halloween"]) .feature-head > .wrap::after {
+    left: 52%; top: 8%; bottom: auto; width: min(12%,120px);
+  }
+}
+@media (min-width: 1024px) {
+  :root[data-theme="halloween"] .hero > .wrap::after { left: 49.5%; }
+}
+:root[data-theme="easter"] .feature-head .stage::before { display: none; }
+:root[data-theme="easter"] :is(.subpage-intro,.uid-paused .eyebrow)::after { --art: url("eggs.svg"); }
+.subpage-intro { position: relative; }
+.subpage-intro::after, .uid-paused .eyebrow::after {
+  width: clamp(42px,6vw,72px); position: absolute; right: 0; top: 1rem;
+}
+.uid-paused .eyebrow { position: relative; }
+.uid-paused .eyebrow::after { top: auto; }
+:root[data-season="winter"]:not([data-theme="carnival"]) .routes { position: relative; }
+:root[data-season="winter"]:not([data-theme="carnival"]) .routes::before {
+  content: ""; position: absolute; top: -9px; inset-inline: 0; height: 12px;
+  pointer-events: none; background: url("drift.svg") center bottom / 600px 12px repeat-x;
+}
+@media (max-width: 700px) {
+  .home .orbit { left: 47%; }
+  .hero, .feature-head { background: radial-gradient(ellipse 100% 52% at 60% 21%,var(--hill),var(--mobile-bg) 80%); }
+  :is(.hero, .feature-head) > .wrap::after {
+    width: clamp(62px,19vw,93px); left: 1%; right: auto; top: 3rem;
+  }
+  :root:is([data-theme="easter"],[data-theme="halloween"]) :is(.hero, .feature-head) > .wrap::after {
+    --art-width: clamp(115px,35vw,176px); width: var(--art-width);
+    top: calc(clamp(235px,64vw,350px) - var(--art-width) - .45rem);
+    bottom: auto; left: 0;
+  }
+  :root[data-theme="easter"] .stage::before { width: 13%; top: 4%; right: 11%; }
+  :root:is([data-theme="easter"],[data-theme="halloween"]) .feature-head > .wrap::after {
+    width: clamp(72px,23vw,108px); top: 1.65rem; left: 0;
+  }
+  .subpage-intro::after { top: .85rem; }
+}
+@media (max-height: 680px) and (max-width: 700px) {
+  :root:is([data-theme="easter"],[data-theme="halloween"]) .hero > .wrap::after { width: 106px; top: 57px; }
+}
+
+/* Kleine Partikel liegen bei warmem Wetter hinter den Inhalten. */
+.weather {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; user-select: none;
+}
+.weather:not(.snow) {
+  z-index: -1;
+  opacity: .62;
+  mask-image: linear-gradient(90deg, transparent 10%, #0003 32%, #000 62%);
+}
+@media (max-width: 700px) {
+  .weather:not(.snow) { mask-image: linear-gradient(black 16%, transparent 58%); }
+}
+.weather i {
+  position: absolute; top: -1rem; left: var(--x);
+  width: var(--size); height: var(--size); opacity: var(--a); border-radius: 50%;
+  background: #e7fbff;
+  animation: fall var(--speed) var(--start) linear infinite;
+}
+.snow {
+  z-index: 0;
+  mask-image: linear-gradient(90deg, black, transparent 6%, transparent 48%, black 57%);
+}
+.confetti i { background: #ffe15a; border-radius: 1px; width: calc(var(--size)*.55); }
+.confetti i:nth-child(3n) { background: #fe7375; }
+.confetti i:nth-child(3n+1) { background: #54ffe7; }
+.weather.confetti { opacity: 1; }
+.underlay .weather { mask-image: linear-gradient(90deg,transparent 58%,black); }
+.snow i { opacity: calc(var(--a)*.79); }
+.petals i, .leaves i { width: calc(1.7 * var(--size)); border-radius: 90% 15% 90% 5%; background: #ffd2e6; }
+.leaves i { background: #ffb648; clip-path: polygon(0 100%,8% 53%,35% 31%,27% 13%,70% 22%,100% 0,87% 59%,65% 72%,72% 87%); }
+.leaves i:nth-child(odd) { background: #ff812f; }
+.lights i {
+  top: var(--y); background: #fff3a4; width: 4px; height: 4px;
+  animation: hover-light calc(var(--speed)*.65) var(--start) alternate ease-in-out infinite;
+}
+@keyframes fall {
+  from { transform: translate3d(0,0,0); }
+  to { transform: translate3d(var(--wind),calc(100dvh + 36px),0) rotate(320deg); }
+}
+@keyframes hover-light {
+  from { transform: translate3d(0,0,0); opacity: .14; }
+  to { transform: translate3d(var(--wind),-52px,0); opacity: .9; }
+}
+.still .weather i { animation-play-state: paused; }
+@media (max-width: 700px) {
+  .weather:not(.snow) i:nth-child(even) { display:none; }
+  .snow { mask-image: linear-gradient(black 16%, transparent 34%); }
+}
+@media print, (prefers-reduced-motion: reduce) { .weather { display: none; } }

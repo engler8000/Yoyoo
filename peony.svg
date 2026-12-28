@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Pfingstrose</title>
+<defs>
+<path id="petal" d="M-23 0Q-48-20-45-49Q-43-64-30-63Q-37-84-12-79Q3-89 17-78Q32-82 31-63Q59-62 38-20L21 0" fill="currentColor" stroke="#ae3847" stroke-width="2.5"/>
+<path id="leaf" d="M0 0Q-7-64-63-75Q-75-13 0 0" fill="#57b16a" stroke="#195a3d" stroke-width="3"/>
+</defs>
+<g transform="translate(101 98)">
+<use xlink:href="#leaf" transform="translate(-19 20) rotate(-93)"/><use xlink:href="#leaf" transform="translate(16 19) rotate(181)"/>
+<use xlink:href="#leaf" transform="translate(16 -13) rotate(90)"/>
+<g color="#f88a8e"><use xlink:href="#petal" transform="rotate(0) scale(1)"/><use xlink:href="#petal" transform="rotate(60) scale(1)"/><use xlink:href="#petal" transform="rotate(120) scale(1)"/><use xlink:href="#petal" transform="rotate(180) scale(1)"/><use xlink:href="#petal" transform="rotate(240) scale(1)"/><use xlink:href="#petal" transform="rotate(300) scale(1)"/></g>
+<g color="#ffb3a5"><use xlink:href="#petal" transform="rotate(29) scale(0.74)"/><use xlink:href="#petal" transform="rotate(89) scale(0.74)"/><use xlink:href="#petal" transform="rotate(149) scale(0.74)"/><use xlink:href="#petal" transform="rotate(209) scale(0.74)"/><use xlink:href="#petal" transform="rotate(269) scale(0.74)"/><use xlink:href="#petal" transform="rotate(329) scale(0.74)"/></g>
+<g color="#ffe6c4"><use xlink:href="#petal" transform="rotate(58) scale(0.46)"/><use xlink:href="#petal" transform="rotate(118) scale(0.46)"/><use xlink:href="#petal" transform="rotate(178) scale(0.46)"/><use xlink:href="#petal" transform="rotate(238) scale(0.46)"/><use xlink:href="#petal" transform="rotate(298) scale(0.46)"/><use xlink:href="#petal" transform="rotate(358) scale(0.46)"/></g>
+<circle r="18" fill="#fcb62c"/><circle r="10" stroke="#fff299" stroke-width="5" stroke-dasharray="2 8" fill="none"/></g>
+</svg>

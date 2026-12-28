@@ -97,7 +97,7 @@
     const stopped = media.matches || paused;
     document.documentElement.classList.toggle('still', stopped);
     if (control) {
-      control.hidden = media.matches || (unavailable && !document.body.classList.contains('winter'));
+      control.hidden = media.matches || (unavailable && !document.querySelector('.weather'));
       control.setAttribute('aria-label', paused ? 'Hintergrund bewegen' : 'Hintergrund pausieren');
       control.title = control.getAttribute('aria-label');
     }
@@ -116,6 +116,7 @@
     sync();
   });
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('yoyoo:theme', sync);
   media.addEventListener('change', sync);
   canvas.addEventListener('webglcontextlost', () => {
     canvas.hidden = true;

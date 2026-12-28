@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Tannenzweig mit Weihnachtskugeln</title>
+<defs>
+<g id="twig" stroke="#64be79" stroke-width="5"><path d="M0 0V-95"/><path fill="none" d="M-26 -21L0 -4L26 -21"/><path fill="none" d="M-24 -31L0 -15L24 -31"/><path fill="none" d="M-22 -41L0 -26L22 -41"/><path fill="none" d="M-20 -51L0 -37L20 -51"/><path fill="none" d="M-18 -61L0 -48L18 -61"/><path fill="none" d="M-16 -71L0 -59L16 -71"/><path fill="none" d="M-14 -81L0 -70L14 -81"/></g>
+<radialGradient id="red" cx=".28" cy=".29" r=".78"><stop stop-color="#ff9072"/><stop offset=".34" stop-color="#ed4147"/><stop offset="1" stop-color="#a00835"/></radialGradient>
+<path id="star" d="M0-15L4-5L15-5L6 2L10 13L0 7L-10 13L-6 2L-15-5L-4-5Z" fill="#fff3ab"/>
+</defs>
+<path d="M57 64V137M136 55V92" stroke="#ffd277" stroke-width="3"/>
+<circle cx="60" cy="142" r="44" fill="url(#red)" stroke="#670f25" stroke-width="3"/>
+<rect x="49" y="91" width="21" height="11" rx="2" fill="#fac960"/>
+<path d="M18 146Q60 180 101 146" stroke="#ffce6c" stroke-width="5" fill="none"/>
+<use xlink:href="#star" transform="translate(60 131)"/>
+<circle cx="136" cy="105" r="28" fill="#ffbe47"/><rect x="129" y="70" width="14" height="9" rx="2" fill="#db911c"/>
+<path d="M109 106L119 112L128 105L137 114L146 105L155 112L162 106" stroke="#ffffd1" stroke-width="5" fill="none"/>
+<path d="M14 76L150 26" stroke="#654321" stroke-width="8"/>
+<use xlink:href="#twig" transform="translate(20 74) rotate(51) scale(.87)"/><use xlink:href="#twig" transform="translate(59 60) rotate(94) scale(.8)"/>
+<use xlink:href="#twig" transform="translate(71 58) rotate(62) scale(.99)"/><use xlink:href="#twig" transform="translate(102 44) rotate(98) scale(.89)"/>
+<g fill="#e13939"><circle cx="67" cy="52" r="9"/><circle cx="83" cy="55" r="9"/><circle cx="73" cy="66" r="8"/></g>
+<use xlink:href="#star" transform="translate(155 165) scale(.83)"/><use xlink:href="#star" transform="translate(20 30) scale(.65)"/>
+</svg>

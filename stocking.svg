@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Nikolausstiefel mit Zuckerstange</title>
+<path d="M41 109L25 63Q18 31 40 27Q62 23 65 43" fill="none" stroke="#fff2db" stroke-width="17"/>
+<path d="M41 109L25 63Q18 31 40 27Q62 23 65 43" fill="none" stroke="#e55346" stroke-dasharray="10 13" stroke-width="17"/>
+<g transform="rotate(18 95 70)">
+<rect x="70" y="27" width="71" height="57" rx="8" fill="#3fd393"/>
+<path d="M69 38H142M105 30V78M105 27C63-1 75 54 105 27C136 1 147 36 105 27Z" fill="none" stroke="#ffe498" stroke-width="9"/>
+</g>
+<path d="M33 87H119V119C150 101 184 113 184 146C184 169 169 182 140 183H65Q35 183 35 157Z" fill="#da3b3e" stroke="#672e29" stroke-width="4"/>
+<rect x="17" y="68" width="115" height="33" rx="13" fill="#fff4e0" stroke="#8f5446" stroke-width="3"/>
+<path d="M35 149Q67 148 72 182Q35 186 35 149M160 114Q118 132 151 182Q206 160 160 114" fill="#ffdfba"/>
+<path d="M84 109L90 124L107 125L94 136L98 152L84 144L69 152L73 136L60 125L77 124Z" fill="#ffe366"/>
+</svg>

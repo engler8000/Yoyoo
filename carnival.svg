@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Venezianische Karnevalsmaske mit Federn</title>
+<defs>
+  <linearGradient id="lagoon" x2="0" y2="1">
+    <stop stop-color="#6bffe1"/><stop offset=".45" stop-color="#12c3c0"/><stop offset="1" stop-color="#075079"/>
+  </linearGradient>
+  <linearGradient id="gold" x2=".28" y2="1">
+    <stop stop-color="#fff5a6"/><stop offset=".39" stop-color="#ffb632"/><stop offset=".7" stop-color="#ffed89"/><stop offset="1" stop-color="#f29a29"/>
+  </linearGradient>
+  <linearGradient id="plum" x2=".4" y2="1">
+    <stop stop-color="#df9aff"/><stop offset="1" stop-color="#6421bf"/>
+  </linearGradient>
+  <linearGradient id="pink" x2="0" y2="1">
+    <stop stop-color="#ff8f86"/><stop offset=".52" stop-color="#ff446d"/><stop offset="1" stop-color="#a91462"/>
+  </linearGradient>
+  <g id="feather">
+    <path d="M0 0Q-25-16-22-43L-13-35Q-24-54-12-71Q-10-60-6-58Q-10-73 7-96Q30-70 13-43L23-53Q25-20 0 0Z" stroke-width="2.5"/>
+    <path d="M0-2Q-8-35 7-79" fill="none" stroke="#fffcd4" stroke-width="3" opacity=".8"/>
+  </g>
+  <path id="mask" fill-rule="evenodd" d="M100 97C68 75 40 95 8 74C11 114 20 155 52 159C76 162 82 148 100 173C118 148 124 162 148 159C180 155 189 114 192 74C160 95 132 75 100 97Z
+    M34 112Q68 101 84 134Q50 148 34 112Z M166 112Q132 101 116 134Q150 148 166 112Z"/>
+  <g id="filigree" fill="none">
+    <path d="M26 94C50 104 70 87 85 111" stroke="#ffed9f" stroke-width="3.5"/>
+    <path d="M37 136Q50 156 72 147" stroke="#75f7da" stroke-width="4"/>
+    <circle cx="27" cy="104" r="3" fill="#ffefac"/>
+  </g>
+  <path id="star" d="M0-16Q3-3 13 0Q3 3 0 16Q-3 3-13 0Q-3-3 0-16Z" fill="#ffdb6c"/>
+</defs>
+<g transform="translate(100 102)">
+  <use xlink:href="#feather" transform="rotate(-52) scale(.93)" fill="url(#plum)" stroke="#4b217c"/>
+  <use xlink:href="#feather" transform="rotate(52) scale(.93)" fill="url(#plum)" stroke="#4b217c"/>
+  <use xlink:href="#feather" transform="rotate(-26) scale(.92)" fill="url(#lagoon)" stroke="#044b65"/>
+  <use xlink:href="#feather" transform="rotate(26) scale(.92)" fill="url(#lagoon)" stroke="#044b65"/>
+  <use xlink:href="#feather" fill="url(#pink)" stroke="#9e2359"/>
+</g>
+<use xlink:href="#mask" fill="url(#lagoon)" stroke="#153557" stroke-width="10"/>
+<use xlink:href="#mask" fill="none" stroke="url(#gold)" stroke-width="6"/>
+<use xlink:href="#filigree"/><use xlink:href="#filigree" transform="translate(200 0) scale(-1 1)"/>
+<path d="M100 77L116 99L100 124L84 99Z" fill="url(#pink)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M100 87L93 99L100 103Z" fill="#ffdfad"/>
+<path d="M100 133L105 143L100 153L95 143Z" fill="#ffda62"/>
+<use xlink:href="#star" transform="translate(17 33)"/>
+<use xlink:href="#star" transform="translate(178 18) scale(.76)"/>
+<use xlink:href="#star" transform="translate(163 179) scale(.86)"/>
+<path d="M45 11L48 18M189 41L185 49M15 157L9 163M124 183L130 189" stroke="#ff587d" stroke-width="7"/>
+<path d="M43 185L49 179M186 159L192 156" stroke="#41dbca" stroke-width="7"/>
+<g fill="#bf7df8"><circle cx="76" cy="177" r="4.5"/><circle cx="148" cy="11" r="4"/></g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Drei Ostereier im Gras</title>
+<path d="M37 163Q10 145 9 100L41 127L29 69Q64 94 79 136L139 123Q146 91 182 74L167 119L193 105Q188 154 143 170Z" fill="#4a9b50"/>
+<g transform="rotate(-17 60 124)">
+  <path d="M23 125C23 92 43 58 61 58C77 58 99 97 99 125C99 178 23 178 23 125" fill="#ffb5b4" stroke="#1b4336" stroke-width="4"/>
+  <path d="M31 95Q54 111 91 95M28 129Q52 147 91 129" stroke="#fffae5" stroke-width="8" fill="none"/>
+  <g fill="#e36174"><circle cx="40" cy="114" r="5"/><circle cx="58" cy="121" r="5"/><circle cx="77" cy="115" r="5"/></g>
+</g>
+<g transform="rotate(18 136 120)">
+  <path d="M99 118C99 88 122 42 140 42C165 42 184 96 181 121C178 174 99 172 99 118" fill="#63dfb5" stroke="#1b4336" stroke-width="4"/>
+  <path d="M112 79Q135 95 168 79M104 108L122 119L141 105L159 119L175 105" stroke="#fff9dd" stroke-width="8" fill="none"/>
+</g>
+<path d="M63 139Q68 90 96 88C126 89 152 175 97 176Q62 174 63 139" fill="#ffc85b" stroke="#1b4336" stroke-width="4"/>
+<path d="M72 119L83 128L97 118L110 128L121 119M69 145Q92 162 122 145" fill="none" stroke="#fff9dd" stroke-width="7"/>
+<path d="M8 163L35 160L17 135Q50 143 71 170L91 154L98 171L126 145L119 166L148 155L146 167L193 134Q190 168 144 178Q59 189 8 163" fill="#7ccc5a"/>
+<path d="M99 8Q101 31 115 31Q102 33 99 49Q97 31 84 31Q98 28 99 8M23 38Q25 51 35 51Q25 52 23 65Q22 52 12 51Q23 50 23 38" fill="#ffe88a"/>
+</svg>

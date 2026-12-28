@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 200" stroke-linecap="round" stroke-linejoin="round">
+<title>Sommersonne und Schwalben</title>
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffed87"/><stop offset="1" stop-color="#ff9554"/></linearGradient><path id="bird" d="M-38-9Q-19-13 0-2Q10-13 32-14Q10-5 5 7L11 19L-5 8Q-15-6-38-9" fill="#052f31"/></defs>
+<g transform="translate(96 94)" stroke="#ffdf77" stroke-width="3"><path d="M0-66V-85" transform="rotate(0)"/><path d="M0-66V-74" transform="rotate(18)"/><path d="M0-66V-85" transform="rotate(36)"/><path d="M0-66V-74" transform="rotate(54)"/><path d="M0-66V-85" transform="rotate(72)"/><path d="M0-66V-74" transform="rotate(90)"/><path d="M0-66V-85" transform="rotate(108)"/><path d="M0-66V-74" transform="rotate(126)"/><path d="M0-66V-85" transform="rotate(144)"/><path d="M0-66V-74" transform="rotate(162)"/><path d="M0-66V-85" transform="rotate(180)"/><path d="M0-66V-74" transform="rotate(198)"/><path d="M0-66V-85" transform="rotate(216)"/><path d="M0-66V-74" transform="rotate(234)"/><path d="M0-66V-85" transform="rotate(252)"/><path d="M0-66V-74" transform="rotate(270)"/><path d="M0-66V-85" transform="rotate(288)"/><path d="M0-66V-74" transform="rotate(306)"/><path d="M0-66V-85" transform="rotate(324)"/><path d="M0-66V-74" transform="rotate(342)"/></g>
+<circle cx="96" cy="94" r="56" fill="url(#sun)"/>
+<path stroke="#ffeab0" d="M50 109H121M68 120H135M83 129H121" stroke-width="2"/>
+<use xlink:href="#bird" transform="translate(113 82) rotate(-12) scale(1.15)"/><use xlink:href="#bird" transform="translate(64 113) rotate(9) scale(.56)"/>
+</svg>
