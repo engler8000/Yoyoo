@@ -9,6 +9,32 @@
   let paused = false, inView = true, frame, next = 0, last = 0, seconds = 0;
   try { paused = sessionStorage.getItem(key) === 'off'; } catch {}
   const canvas = box.querySelector('canvas');
+
+  // Alles bleibt auch ohne JavaScript sichtbar. Nur beim ersten Eintritt bewegen.
+  function watchSections() {
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (media.matches || paused || document.hidden || target.matches(':focus-within, :target')) continue;
+        target.classList.add('arrive');
+        const finish = event => {
+          if (event.target !== target || event.animationName !== 'arrive') return;
+          target.classList.remove('arrive');
+          target.removeEventListener('animationend', finish);
+          target.removeEventListener('animationcancel', finish);
+        };
+        target.addEventListener('animationend', finish);
+        target.addEventListener('animationcancel', finish);
+      }
+    });
+    document.querySelectorAll([
+      '.headline', '.stage', 'main h1:not(.headline h1)', '.spot', '.feature-text > div',
+      '.partner-steps .st', '.how-cta', '.community-copy', '.directory > a',
+      '.penalties', '.credits', '.uid-paused .btn', 'footer'
+    ].join(',')).forEach(element => observer.observe(element));
+  }
   let gl, program, time, unavailable = navigator.connection?.saveData;
   function compile(kind, code) {
     const shader = gl.createShader(kind);
@@ -97,8 +123,8 @@
     const stopped = media.matches || paused;
     document.documentElement.classList.toggle('still', stopped);
     if (control) {
-      control.hidden = media.matches || (unavailable && !document.querySelector('.weather'));
-      control.setAttribute('aria-label', paused ? 'Hintergrund bewegen' : 'Hintergrund pausieren');
+      control.hidden = media.matches;
+      control.setAttribute('aria-label', paused ? 'Animationen fortsetzen' : 'Animationen pausieren');
       control.title = control.getAttribute('aria-label');
     }
     if (media.matches) canvas.hidden = true;
@@ -127,4 +153,5 @@
     new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); }).observe(box);
   }
   sync();
+  watchSections();
 })();

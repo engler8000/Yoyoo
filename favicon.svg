@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <title>Yoyoo Community</title>
+  <rect x=".5" y=".5" width="31" height="31" rx="9" fill="#63efab" stroke="#09261d"/>
+  <g fill="#071d19">
+    <path d="M5 14C5 7 9 3 16 3s11 4 11 11l-2 2-1 7-5 5h-6l-5-5-1-7Z"/>
+    <rect x="3" y="15" width="4" height="8" rx="2"/>
+    <rect x="25" y="15" width="4" height="8" rx="2"/>
+  </g>
+  <path d="M9 10Q11 4 19 6Q13 6 9 10" fill="#679288"/>
+  <path d="M8 13Q16 11 24 13L23 18Q22 20 19 19L16 17 13 19Q10 20 9 18Z" fill="#63efab"/>
+  <path d="M10 14h5l-4 3Z" fill="#effff6"/>
+  <path d="M27 21Q27 26 20 26" fill="none" stroke="#071d19" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="16" y="23" width="6" height="3" rx="1.5" fill="#63efab"/>
+</svg>
