@@ -36,10 +36,23 @@
     });
     document.querySelectorAll([
       '.headline', '.stage', 'main h1:not(.headline h1)', '.spot', '.feature-text > div',
-      '.how-cta', '.community-copy', '.directory > a',
+      '.how-cta', '.community-copy', '.atlas a',
       '.penalties', '.credits', '.uid-paused section > p', '.uid-paused .btn',
       '.intro', '.how-intro', '.formats li', 'footer'
     ].join(',')).forEach(element => observer.observe(element));
+  }
+
+  // Auf dem Handy liegt die Landschaft unter dem Text. Erst die sichtbare Karte startet die Route.
+  function watchMap() {
+    const map = document.querySelector('.atlas .alpine');
+    if (!map || media.matches || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < .15) return;
+      observer.disconnect();
+      map.classList.add('connected');
+    }, { threshold: .15 });
+    map.classList.add('route-ready');
+    observer.observe(map);
   }
 
   // Ein eigener Takt für den Zeitstrahl. Er bleibt unabhängig vom oberen Hintergrund sichtbar.
@@ -220,5 +233,6 @@
   }
   sync();
   watchSections();
+  watchMap();
   watchTimeline();
 })();

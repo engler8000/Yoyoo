@@ -178,8 +178,8 @@ main > section { padding-block: 3rem 6rem; }
 }
 .routes a > svg:first-child { width: 46px; height: 46px; padding: 9px; color: var(--accent); stroke-width: 1.65; border-radius: 50%; background: color-mix(in srgb,var(--accent) 10%,transparent); }
 .routes a:hover strong, .routes a:hover .go { color: var(--accent); }
-.routes .go, .directory .go { margin-left: auto; transition: transform .18s; }
-.routes a:hover .go, .directory a:hover .go { transform: translateX(4px); }
+.routes .go { margin-left: auto; transition: transform .18s; }
+.routes a:hover .go { transform: translateX(4px); }
 
 
 .community, .feature-text {
@@ -196,20 +196,60 @@ main > section { padding-block: 3rem 6rem; }
 .text-links a { text-decoration: none; display: flex; align-items: center; gap: .4rem; font-weight: 700; }
 .text-links a:hover { text-decoration: underline; }
 .text-links .icon { width: 1rem; }
-.directory { border-top: 1px solid var(--line); }
-.directory a {
-  display: grid; grid-template-columns: 28% auto min-content; align-items: center;
-  padding-block: 1.35rem; gap: 1rem; border-bottom: 1px solid var(--line); text-decoration: none;
-  color: var(--text); font-weight: 700; font-size: clamp(1.2rem,2.1vw,1.7rem);
+
+/* Partnerkarte und die beiden direkten Wege zu Bewerbung und Rollen */
+.atlas a { text-decoration: none; overflow-wrap: anywhere; }
+.atlas .banner {
+  display: flex; align-items: center; position: relative; isolation: isolate; overflow: hidden;
+  padding: 3rem 3.125rem; border-radius: 26px; background: #82f0c4; color: #032d24;
 }
-.directory a:hover { color: var(--accent); }
-.directory .go { min-width: 1.35rem; }
-.directory span,.credits h2 {
-  color: var(--muted); font: 500 .82rem/1.4 var(--mono);
-  text-transform: none; letter-spacing: .1em;
+.atlas .banner-copy { width: 43%; }
+.atlas .banner strong {
+  display: block; font-size: clamp(2.25rem,4vw,3.375rem); font-weight: 870;
+  line-height: 1.1; letter-spacing: -.045em;
 }
-.credits { display: flex; align-items: baseline; gap: 1rem; padding-block: 4rem; }
-.credits h2 { flex: none; color: var(--accent); }
+.atlas .banner-copy > span {
+  display: block; margin-top: .44rem; font-size: 1.25rem; font-weight: 650; letter-spacing: -.015em;
+}
+.atlas .banner b {
+  display: inline-flex; align-items: center; gap: 1.31rem; margin-top: 1.5rem;
+  font: 810 1rem/1 var(--body); border-radius: 4rem; padding: .875rem 1.31rem;
+  color: #edfff4; background: #032d24;
+}
+.atlas .arrow { flex: none; width: 1.25rem; height: 1.25rem; }
+.atlas .alpine {
+  position: absolute; z-index: -1; pointer-events: none;
+  right: -1px; bottom: -1px; width: 61%; height: auto;
+}
+.more-links {
+  display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); margin-top: 2rem;
+}
+.more-links a {
+  display: flex; align-items: center; gap: 1.375rem; padding: 1px 2.56rem; color: var(--text);
+}
+.more-links a + a { border-left: 1px solid var(--line); }
+.more-links .symbol { flex: none; width: 2.625rem; height: 2.625rem; color: var(--accent); }
+.more-links .label { flex: 1; min-width: 0; }
+.more-links strong {
+  display: block; font-size: 1.625rem; font-weight: 840; line-height: 1.2; letter-spacing: -.03em;
+}
+.more-links .label span {
+  display: block; margin-top: 3px; font-size: 1rem; line-height: 1.35; font-weight: 570;
+  color: color-mix(in srgb,var(--soft) 55%,var(--muted));
+}
+.more-links .ring {
+  flex: none; display: grid; place-items: center; border-radius: 50%; width: 2.5rem; height: 2.5rem;
+  background: color-mix(in srgb,var(--accent) 10%,var(--ink)); color: var(--accent);
+}
+.atlas .banner:is(:hover, :focus-visible) b { background: #0c4834; }
+.more-links a:is(:hover, :focus-visible) .ring { background: var(--accent); color: var(--ink); }
+.credits {
+  display: flex; align-items: center; justify-content: center; gap: .81rem;
+  padding-block: 3.375rem 3rem; text-align: center;
+}
+.credits svg { flex: none; color: var(--accent); width: 1.31rem; }
+.credits p { font: 570 1rem/1.53 var(--body); text-wrap: balance; }
+.credits strong { color: var(--text); font-weight: 780; }
 .feature-head > .wrap { min-height: 480px; padding-block: 4.5rem; }
 .feature-head .stage { width: 47%; right: 0; }
 .feature-head .operator { height: 121%; }
@@ -222,11 +262,53 @@ main > section { padding-block: 3rem 6rem; }
 .fineprint { margin-top: .6rem; font-size: .96rem; color: var(--muted); }
 
 /* Seitenende */
-footer { background: linear-gradient(var(--ink), var(--panel) 78%); padding-block: 2rem; }
-.end-nav { display: flex; flex-wrap: wrap; gap: .85rem 1.8rem; align-items: center; }
-.end-nav a { color: #ccd3ce; font-size: .96rem; text-decoration: none; }
+footer { background: linear-gradient(var(--ink), var(--panel) 78%); padding-bottom: 2rem; }
+footer .wrap { border-top: 1px solid var(--line); padding-top: 1.625rem; text-align: center; }
+.end-nav {
+  display: flex; flex-wrap: wrap; gap: .875rem 2.25rem; align-items: center; justify-content: center;
+}
+.end-nav a { color: var(--text); font-size: .94rem; font-weight: 690; text-decoration: none; }
 .end-nav a:hover { color: var(--accent); }
-footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
+footer .wrap p { font-size: .875rem; color: var(--muted); margin-top: .81rem; text-wrap: balance; }
+@media (max-width: 1070px) {
+  .atlas .banner { padding: 2.06rem 1.75rem; }
+  .atlas .banner-copy > span { font-size: 1.0625rem; }
+  .atlas .alpine { right: -2%; }
+  .more-links a { padding-inline: 1.25rem; gap: 1.125rem; }
+  .more-links strong { font-size: 1.3125rem; }
+}
+@media (max-width: 860px) {
+  .more-links a { padding-inline: 1rem; gap: .875rem; }
+  .more-links .symbol { width: 2.25rem; height: 2.25rem; }
+  .more-links .label span { font-size: .875rem; }
+  .credits { gap: .5rem; flex-direction: column; }
+}
+@media (max-width: 760px) {
+  .atlas .banner { padding: 1.44rem clamp(1rem, 6vw, 2rem) 46%; border-radius: 20px; }
+  .atlas .banner-copy { width: 100%; }
+  .atlas .banner strong { font-size: 2rem; }
+  .atlas .banner-copy > span { font-size: clamp(.94rem,4.1vw,1rem); margin-top: 4px; }
+  .atlas .banner b { font-size: .875rem; padding: .625rem .875rem; gap: .625rem; margin-top: .81rem; }
+  .atlas .arrow { width: 1.125rem; height: 1.125rem; }
+  .atlas .alpine { max-width: none; width: 124%; right: -3%; bottom: -2%; }
+  .more-links { grid-template-columns: 1fr; margin-top: 6px; }
+  .more-links a { padding: 1rem .81rem; gap: .94rem; }
+  .more-links a + a { border: none; border-top: 1px solid var(--line); }
+  .more-links .ring { width: 1.875rem; height: 1.875rem; }
+  .more-links .symbol { width: 1.94rem; height: 1.94rem; }
+  .more-links strong { font-size: 1.25rem; }
+  .more-links .label span { line-height: 1.25; }
+  .credits { padding-block: 2.125rem; }
+  .credits p { font-size: .875rem; max-width: 36ch; }
+  footer { padding-bottom: 1.5rem; }
+  footer .wrap { padding-top: 1.44rem; }
+  .end-nav { gap: .5rem 1.25rem; max-width: 17.5rem; margin-inline: auto; }
+  .end-nav a { font-size: .875rem; }
+  footer .wrap p { font-size: .8rem; margin-top: 1.25rem; }
+}
+@media (max-width: 370px) {
+  .more-links a { padding-inline: .5rem; gap: .65rem; }
+}
 @media (max-width: 1160px) {
   :root { --gutter: 5vw; }
   .site-header ul { gap: .15rem; }
@@ -325,10 +407,6 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
     content: ""; z-index: -1; position: absolute; pointer-events: none;
     inset: -4rem -8vw 20%; background: linear-gradient(transparent, color-mix(in srgb,var(--mobile-bg, #032819) 68%,transparent) 38%, var(--mobile-bg, #032819) 80%,transparent);
   }
-  .directory a { grid-template-columns: auto min-content; gap: .5rem; }
-  .directory span { grid-column: 1/-1; }
-  .credits { padding-block: 2.5rem; display: block; }
-  .credits h2 { margin-bottom: .65rem; }
 }
 @media (max-width: 375px) {
   .hero-actions { gap: .75rem; }
@@ -356,6 +434,12 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   to { clip-path: inset(-8% -2% -12% 0); }
 }
 @keyframes draw-line { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes locate {
+  0% { opacity: 0; translate: 0 -18px; }
+  65% { opacity: 1; translate: 0 3px; }
+  100% { opacity: 1; translate: 0 0; }
+}
+@keyframes pass-clouds { from { translate: -15px 0; } }
 @keyframes trace-icon { from { stroke-dashoffset: 95; } to { stroke-dashoffset: 0; } }
 @keyframes trace-border {
   0% { scale: 0 1; opacity: .8; }
@@ -392,6 +476,17 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
 :root.scene-rest { --scene-state: paused; }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* Das Schnittrechteck gibt die gestrichelte Strecke von West nach Ost frei. */
+  .alpine .route-reveal { transform-box: fill-box; transform-origin: left center; }
+  .alpine.route-ready:not(.connected) .route-reveal { scale: 0 1; }
+  .alpine.route-ready:not(.connected) .pin { opacity: 0; }
+  .alpine.connected .route-reveal { animation: draw-line 1.45s ease-in-out .36s backwards; }
+  .alpine.connected .pin { animation: locate .48s ease-out .05s backwards; }
+  .alpine.connected .pin-de { animation-delay: 1.64s; }
+  .alpine.connected .clouds { animation: pass-clouds 4s ease-out; }
+  .atlas .arrow, .more-links .symbol { transition: translate .22s var(--land), rotate .22s var(--land); }
+  .atlas a:is(:hover, :focus-visible) .arrow { translate: 3px 0; }
+  .more-links a:is(:hover, :focus-visible) .symbol { translate: 1px -3px; rotate: -7deg; }
   html .arrive { animation: arrive .49s var(--land) var(--delay,0ms) backwards; }
   html .stage.arrive { animation-duration: .76s; }
   html .headline.arrive { animation-duration: .85s; }
@@ -404,7 +499,7 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   html .arrive .eyebrow::before, html .eyebrow.arrive::before {
     transform-origin: left; animation: draw-line .44s var(--land) var(--delay,0ms) backwards;
   }
-  .routes .arrive > svg:first-child path, .directory .arrive .go path {
+  .routes .arrive > svg:first-child path, .more-links .arrive .arrow path {
     stroke-dasharray: 95; animation: trace-icon .44s ease-out var(--delay,0ms) backwards;
   }
   :is(.formats li, .rule, .imp-card, .partner, .tier).arrive { position: relative; }
@@ -432,15 +527,8 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
     transition: translate .8s ease-out;
   }
   .motion-ready .more svg { animation: point-down 3.2s ease-in-out infinite var(--scene-state); }
-  @supports (animation-timeline: scroll()) {
-    html.motion-ready body::after {
-      content: ""; height: 2px; position: fixed; inset: 0 0 auto; z-index: 90; pointer-events: none;
-      background: var(--accent); transform-origin: left;
-      animation: draw-line linear both; animation-timeline: scroll(root block);
-    }
-  }
   .site-header nav a, .end-nav a, .more, .text-links a, .subpage-intro a,
-  .directory a, .socials a, .routes strong, .routes .go {
+  .atlas .ring, .atlas .banner b, .socials a, .routes strong, .routes .go {
     transition: color .16s ease, transform .18s ease, background-color .18s ease;
   }
   .btn, .header-invite {
@@ -480,16 +568,16 @@ footer p { font-size: .89rem; color: var(--muted); margin-top: 1.1rem; }
   html .community figure { overflow: hidden; }
   html .community figure img { transition: scale .62s var(--land); }
   html .community figure:hover img { scale: 1.045; }
-  html :is(.directory a,.text-links a,.end-nav a) { position: relative; }
-  html :is(.directory a,.text-links a,.end-nav a)::after {
+  html :is(.text-links a,.end-nav a) { position: relative; }
+  html :is(.text-links a,.end-nav a)::after {
     content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px;
     background: var(--accent); scale: 0 1; transform-origin: left; transition: scale .33s var(--land);
   }
-  html :is(.directory a,.text-links a,.end-nav a):hover::after { scale: 1; }
+  html :is(.text-links a,.end-nav a):hover::after { scale: 1; }
   html .text-links a:hover { text-decoration: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before { transition: none !important; }
   .flow canvas { display: none; }
-  :is(.routes,.directory) a:hover .go { transform: none; }
+  .routes a:hover .go { transform: none; }
 }
